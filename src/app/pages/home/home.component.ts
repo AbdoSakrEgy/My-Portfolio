@@ -2,6 +2,7 @@ import {
   Component,
   ViewChild,
   ElementRef,
+  OnInit,
   AfterViewInit,
   HostListener,
 } from '@angular/core';
@@ -27,11 +28,36 @@ import {
     }),
   ],
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent implements OnInit, AfterViewInit {
   @ViewChild('leftPupil') leftPupil!: ElementRef;
   @ViewChild('rightPupil') rightPupil!: ElementRef;
   @ViewChild('leftEyeContainer') leftEyeContainer!: ElementRef;
   @ViewChild('rightEyeContainer') rightEyeContainer!: ElementRef;
+
+  yearsOpExp = 0;
+  techMastered = 0;
+  internships = 0;
+  projectsCompleted = 0;
+
+  ngOnInit() {
+    this.animateValue('yearsOpExp', 1, 1500);
+    this.animateValue('techMastered', 8, 1500);
+    this.animateValue('internships', 3, 1500);
+    this.animateValue('projectsCompleted', 12, 1500);
+  }
+
+  animateValue(property: string, end: number, duration: number) {
+    let start = 0;
+    if (end === 0) return;
+    const stepTime = Math.max(Math.floor(duration / end), 20);
+    const timer = setInterval(() => {
+      start += 1;
+      (this as any)[property] = start;
+      if (start >= end) {
+        clearInterval(timer);
+      }
+    }, stepTime);
+  }
 
   ngAfterViewInit() {
     // Initial positioning

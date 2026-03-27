@@ -1,574 +1,141 @@
-<main class="resume-container1" id="resume">
-  <main class="resume-container2">
-    <section class="resume-section1">
-      <div class="title">Why hire me?</div>
-      <div class="desc">
-        <span>With expertise in Angular, I build userFriendly,</span>
-        <span>high-performance web applications.</span>
-      </div>
-      <div class="options">
-        <div
-          [class]="{
-            option: true,
-            '-option-active': selectedOption == 'experience'
-          }"
-          (click)="selectOption('experience')"
-        >
-          Experience
+<main class="min-h-screen pt-24 pb-12 font-main text-white" id="resume">
+  <div class="container mx-auto px-6 max-w-7xl">
+    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20">
+      
+      <!-- Options Sidebar -->
+      <aside class="flex flex-col gap-8 w-full lg:w-[350px] shrink-0">
+        <div class="flex flex-col gap-4">
+          <h2 class="text-4xl lg:text-5xl font-bold tracking-tight">Why hire me?</h2>
+          <p class="text-gray-400 leading-relaxed text-sm lg:text-base">
+            With expertise in modern frameworks, I build user-friendly, high-performance web applications.
+          </p>
         </div>
-        <div
-          [class]="{
-            option: true,
-            '-option-active': selectedOption == 'education'
-          }"
-          (click)="selectOption('education')"
-        >
-          Education
+        
+        <div class="flex flex-col gap-4 w-full">
+          @for(option of ['experience', 'education', 'certification', 'skills', 'aboutMe']; track option) {
+            <button 
+              (click)="selectOption(option)" 
+              class="px-6 py-4 rounded-xl font-bold text-center lg:text-left transition-all duration-300 w-full capitalize"
+              [class]="selectedOption === option ? 'bg-theme-green text-theme-black shadow-[0_0_15px_rgba(0,255,153,0.3)] border border-theme-green' : 'bg-theme-black2 text-white hover:text-theme-green hover:border-theme-green border border-transparent'">
+              {{ option === 'aboutMe' ? 'About me' : option }}
+            </button>
+          }
         </div>
-        <div
-          [class]="{
-            option: true,
-            '-option-active': selectedOption == 'certification'
-          }"
-          (click)="selectOption('certification')"
-        >
-          Certifications
-        </div>
-        <div
-          [class]="{
-            option: true,
-            '-option-active': selectedOption == 'skills'
-          }"
-          (click)="selectOption('skills')"
-        >
-          Skills
-        </div>
-        <div
-          [class]="{
-            option: true,
-            '-option-active': selectedOption == 'aboutMe'
-          }"
-          (click)="selectOption('aboutMe')"
-        >
-          About me
-        </div>
-      </div>
-    </section>
-    <section class="resume-section2">
-      <!-- experience -->
-      @if(selectedOption=='experience'){
-      <div class="optionsView">
-        <div class="title">My experience</div>
-        <div class="experienceCards">
-          <!-- card 1 -->
-          <div class="experienceCard">
-            <div class="text-xs text-[#00ff99]">jul 2025 - Present</div>
-            <div class="titleJob">MEARN Developer Trainee</div>
-            <div class="text-xs">ITI</div>
-            <!-- <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href=""
-              >
-              <span class="text-gray-400 border-b border-gray-400">
-                certificate
-              </span>
-              </a>
-            </div> -->
-          </div>
-          <!-- card 2 -->
-          <div class="experienceCard">
-            <div class="text-xs text-[#00ff99]">apr 2025 - Present</div>
-            <div class="titleJob">NodeJS Developer Trainee</div>
-            <div class="text-xs">Route</div>
-            <!-- <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href=""
-              >
-              <span class="text-gray-400 border-b border-gray-400">
-                certificate
-              </span>
-              </a>
-            </div> -->
-          </div>
-          <!-- card 3 -->
-          <div class="experienceCard">
-            <div class="text-xs text-[#00ff99]">mar 2021 - sep 2021</div>
-            <div class="titleJob">Frontend Developer Trainee</div>
-            <div class="text-xs">EBDAA Company</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/file/d/1P58YHFc3vq8D0Yyd5qAZo27yieHNY043/view?usp=drive_link"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
+      </aside>
+
+      <!-- Content Area -->
+      <section class="w-full flex-grow relative pb-10 border-t lg:border-t-0 lg:border-l border-gray-800 pt-8 lg:pt-0 lg:pl-12">
+      
+        <!-- Experience View -->
+        @if(selectedOption === 'experience'){
+          <div class="animate-appear">
+            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My experience</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start">
+              @for(exp of experience; track exp.title) {
+                <div class="flex flex-col gap-2 p-6 rounded-xl bg-theme-black2 border border-gray-800 hover:border-theme-green/50 transition-colors shadow-lg">
+                  <span class="text-theme-green text-sm font-semibold tracking-wide">{{ exp.date }}</span>
+                  <h4 class="text-xl font-bold text-white">{{ exp.title }}</h4>
+                  <div class="flex justify-between items-end mt-2">
+                    <span class="text-sm text-gray-400 font-medium">{{ exp.company }}</span>
+                    @if(exp.certificate){
+                      <a [href]="exp.certificate" target="_blank" class="flex items-center gap-1 text-gray-400 hover:text-theme-green transition-colors text-sm font-semibold group">
+                        <span class="w-1.5 h-1.5 rounded-full bg-theme-green group-hover:shadow-[0_0_8px_#00ff99]"></span>
+                        <span class="border-b border-gray-600 group-hover:border-theme-green">certificate</span>
+                      </a>
+                    }
+                  </div>
+                </div>
+              }
             </div>
           </div>
-        </div>
-      </div>
-      <!-- education -->
-      } @if(selectedOption=='education'){
-      <div class="optionsView">
-        <div class="title">My education</div>
-        <div class="educationCards">
-          <!-- card 1 -->
-          <div class="educationCard">
-            <div class="text-xs text-[#00ff99]">2020 - 2023</div>
-            <div class="text-2xl font-bold text-white">Bachelor's degree</div>
-            <div class="text-xs">
-              Computers and Informatics - Tanta University - Egypt
-            </div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/file/d/1fCp-zR4yhHN8mEExUTHmAaQO5AjtZZqr/view?usp=drive_link"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
-            </div>
-          </div>
-          <!-- card 2 -->
-          <div class="educationCard">
-            <div class="text-xs text-[#00ff99]">2017 - 2019</div>
-            <div class="text-2xl font-bold text-white">High school diploma</div>
-            <div class="text-xs">ElShaheed Ahmed Nabil School- Egypt</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/file/d/1dFxtH-zjZ4HBshs6sgvFS819AhQsW8aL/view?usp=drive_link"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate 1
-                </span>
-              </a>
-              <div class="text-gray-400">-</div>
-              <a
-                href="https://drive.google.com/file/d/18reSV3MomtVeHYHSHJ61MuYyP_bgJH_3/view?usp=drive_link"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate 2
-                </span>
-              </a>
+        }
+
+        <!-- Education View -->
+        @if(selectedOption === 'education'){
+          <div class="animate-appear">
+            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My education</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start">
+              @for(edu of education; track edu.degree) {
+                <div class="flex flex-col gap-2 p-6 rounded-xl bg-theme-black2 border border-gray-800 hover:border-theme-green/50 transition-colors shadow-lg">
+                  <span class="text-theme-green text-sm font-semibold tracking-wide">{{ edu.date }}</span>
+                  <h4 class="text-xl font-bold text-white">{{ edu.degree }}</h4>
+                  <span class="text-sm text-gray-400 font-medium mt-1 leading-relaxed">{{ edu.school }}</span>
+                  
+                  @if(edu.certificates?.length){
+                    <div class="flex flex-wrap items-center gap-4 mt-4">
+                      @for(cert of edu.certificates; track cert.name; let isLast = $last) {
+                        <div class="flex items-center gap-4">
+                          <a [href]="cert.url" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-theme-green transition-colors text-sm font-semibold group">
+                            <span class="w-1.5 h-1.5 rounded-full bg-theme-green group-hover:shadow-[0_0_8px_#00ff99]"></span>
+                            <span class="border-b border-gray-600 group-hover:border-theme-green">{{ cert.name }}</span>
+                          </a>
+                          @if(!isLast){ <span class="text-gray-600 font-bold">-</span> }
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
             </div>
           </div>
-          <!-- card 3 -->
-          <div class="educationCard">
-            <div class="text-xs text-[#00ff99]">2014 - 2016</div>
-            <div class="text-2xl font-bold text-white">Mid School degree</div>
-            <div class="text-xs">Major General AlAzab Saad School - Egypt</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a href="">
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
+        }
+
+        <!-- Certifications View -->
+        @if(selectedOption === 'certification'){
+          <div class="animate-appear">
+            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My certifications</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start">
+              @for(cert of certifications; track cert.title) {
+                <div class="flex flex-col gap-2 p-6 rounded-xl bg-theme-black2 border border-gray-800 hover:border-theme-green/50 transition-colors shadow-lg">
+                  <span class="text-theme-green text-sm font-semibold tracking-wide">{{ cert.year }}</span>
+                  <h4 class="text-xl font-bold text-white leading-tight">{{ cert.title }}</h4>
+                  <div class="flex justify-between items-end mt-4">
+                    <span class="text-sm text-gray-400 font-medium">{{ cert.org }}</span>
+                    <a [href]="cert.certificate" target="_blank" class="flex items-center gap-1 text-gray-400 hover:text-theme-green transition-colors text-sm font-semibold group">
+                      <span class="w-1.5 h-1.5 rounded-full bg-theme-green group-hover:shadow-[0_0_8px_#00ff99]"></span>
+                      <span class="border-b border-gray-600 group-hover:border-theme-green">certificate</span>
+                    </a>
+                  </div>
+                </div>
+              }
             </div>
           </div>
-        </div>
-      </div>
-      <!-- certification -->
-      } @if(selectedOption=='certification'){
-      <div class="optionsView">
-        <div class="title">My certifications</div>
-        <div class="certificationCards">
-          <!-- card 1 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2025</div>
-            <div class="text-2xl font-bold text-white">
-              Getting started as a freelancer (khamsat)
-            </div>
-            <div class="text-xs">MaharaTech</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/file/d/1KqhA83cNSnUR_RGIFo9QEjHS2XSr-KgY/view"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
+        }
+
+        <!-- Skills View -->
+        @if(selectedOption === 'skills'){
+          <div class="animate-appear">
+            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My skills</h3>
+            <div class="flex flex-wrap gap-4 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start justify-center lg:justify-start">
+              @for(skill of skills; track skill.name) {
+                <div class="flex justify-center items-center w-24 h-24 rounded-2xl bg-theme-black2 border border-gray-800 hover:border-theme-green hover:-translate-y-1 transition-all duration-300 shadow-lg text-4xl text-gray-300 hover:text-theme-green group"
+                     [matTooltip]="skill.name" matTooltipPosition="above">
+                  <ng-icon [name]="skill.icon" class="group-hover:drop-shadow-[0_0_10px_rgba(0,255,153,0.5)]"></ng-icon>
+                </div>
+              }
             </div>
           </div>
-          <!-- card 2 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2025</div>
-            <div class="text-2xl font-bold text-white">
-              Getting started as a freelancer (Upwork)
-            </div>
-            <div class="text-xs">MaharaTech</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/open?id=1CvO-ChVYbPIU-mxAjTFaCaW3gS01o31R&usp=drive_fs"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
-            </div>
-          </div>
-          <!-- card 3 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2025</div>
-            <div class="text-2xl font-bold text-white">
-              Getting started as a freelancer (Mostaql)
-            </div>
-            <div class="text-xs">MaharaTech</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/open?id=1kELM6xanKhnt8v_bE0BKzdhgRj6N6n0l&usp=drive_fs"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
+        }
+
+        <!-- About Me View -->
+        @if(selectedOption === 'aboutMe'){
+          <div class="animate-appear w-full max-w-3xl">
+            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">About me</h3>
+            <p class="text-gray-300 leading-relaxed mb-10 text-lg shadow-sm">
+              {{ aboutMe.description }}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
+              @for(info of aboutMe.info; track info.name) {
+                <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2 border-b border-gray-800 pb-3">
+                  <span class="text-gray-400 font-medium">{{ info.name }}</span>
+                  <span class="text-white font-bold tracking-wide" [class.text-sm]="info.name === 'Email'" [class.break-all]="info.name === 'Email'">{{ info.value }}</span>
+                </div>
+              }
             </div>
           </div>
-          <!-- card 4 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2025</div>
-            <div class="text-2xl font-bold text-white">Freelancing Basics</div>
-            <div class="text-xs">MaharaTech</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/file/d/1CxFLdSm6BWeojwROyR0CHvxuWj6u7EJy/view?usp=sharing"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
-            </div>
-          </div>
-          <!-- card 5 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2025</div>
-            <div class="text-2xl font-bold text-white">Angular</div>
-            <div class="text-xs">Sololearn</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/open?id=1r_mnQyN99IJh948nxZEZ82Ueuba9sUJI&usp=drive_fs"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
-            </div>
-          </div>
-          <!-- card 6 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2021</div>
-            <div class="text-2xl font-bold text-white">ReactJS</div>
-            <div class="text-xs">MaharaTech</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="https://drive.google.com/open?id=19mtmVYVRJ7JYPnUe9dEPEg1gD9-smnGR&usp=drive_fs"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
-            </div>
-          </div>
-          <!-- card 7 -->
-          <div class="certificationCard">
-            <div class="text-xs text-[#00ff99]">2021</div>
-            <div class="text-2xl font-bold text-white">Frontend ReactJS</div>
-            <div class="text-xs">EBDAA company</div>
-            <div class="flex justify-start items-end gap-3">
-              <div class="text-3xl text-[#00ff99]">.</div>
-              <a
-                href="hthttps://drive.google.com/open?id=1P58YHFc3vq8D0Yyd5qAZo27yieHNY043&usp=drive_fs"
-              >
-                <span class="text-gray-400 border-b border-gray-400">
-                  certificate
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- skills -->
-      } @if(selectedOption=='skills'){
-      <div class="optionsView">
-        <div class="title">My skills</div>
-        <div class="skillCards">
-          <div
-            class="skillCard"
-            matTooltip="Angular"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="ionLogoAngular" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="NgRx"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleNgrx" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="TailwindCSS"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleTailwindcss" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="React"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="ionLogoReact" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Nextjs"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleNextdotjs" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Redux"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleRedux" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="React router"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleReactrouter" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="React hook form"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleReacthookform" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="DaisyUI"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleDaisyui" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Bootstrap"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleBootstrap" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="i18next"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleI18next" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="NodeJS"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleNodedotjs" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Express"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleExpress" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Nest"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleNestjs" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="GrapQL"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleGraphql" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="MySQL"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleMysql" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="MongoDB"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleMongodb" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Mongoose"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleMongoose" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Sequelize"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleSequelize" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Figma"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleFigma" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="AdobeXD"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="hugeAdobeXd" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Git"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="bootstrapGit" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Github"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleGithub" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Postman"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simplePostman" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="CleverCloud"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleClevercloud" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="phpMyAdmin"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simplePhpmyadmin" />
-          </div>
-          <div
-            class="skillCard"
-            matTooltip="Cloudinary"
-            matTooltipPosition="above"
-            matTooltipClass="custom-tooltip"
-          >
-            <ng-icon name="simpleCloudinary" />
-          </div>
-        </div>
-      </div>
-      <!-- aboutMe -->
-      } @if(selectedOption=='aboutMe'){
-      <div class="optionsView">
-        <div class="title">About me</div>
-        <div class="aboutMeDesc">
-          Frontend web developer with over 1 year in industry. Skilled in a
-          variety of web technologies, including Angular, Reactjs, Tailwindcss,
-          Redux ToolKit and more. Hold a Bachelor's degree in Computer Science
-          from Tanta University. Trying to do my best.
-        </div>
-        <div class="aboutMeContact">
-          <div class="aboutMeContactCol1">
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Name</div>
-              <div class="aboutMeTitle2">Abdulrahim Sakr</div>
-            </div>
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Experience</div>
-              <div class="aboutMeTitle2">+1 Year</div>
-            </div>
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Freelance</div>
-              <div class="aboutMeTitle2">Avilable</div>
-            </div>
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Nationality</div>
-              <div class="aboutMeTitle2">Egyption</div>
-            </div>
-          </div>
-          <div class="aboutMeContactCol2">
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Phone</div>
-              <div class="aboutMeTitle2">(+20) 1007137667</div>
-            </div>
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Email</div>
-              <div class="aboutMeTitle2 !text-sm">
-                abdulrahimsakr01&#64;gmail.com
-              </div>
-            </div>
-            <div class="aboutMeCard">
-              <div class="aboutMeTitle1">Languages</div>
-              <div class="aboutMeTitle2">Arabic, English</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      }
-    </section>
-  </main>
+        }
+
+      </section>
+    </div>
+  </div>
 </main>

@@ -1,64 +1,94 @@
-<main class="projects-container1" id="projects">
-  <main class="projects-container2">
-    <section class="projects-section1">
-      <div class="proj-number">
-        @if(selectedProject+1<10){ 0{{ selectedProject + 1 }}
-        }@else {
-        {{ selectedProject + 1 }}
+<main class="min-h-screen pt-24 pb-12 font-main text-white flex justify-center items-center overflow-hidden" id="projects">
+  <div class="container mx-auto px-6 max-w-7xl flex flex-col lg:flex-row justify-between items-center lg:items-start gap-16 lg:gap-12 w-full">
+    
+    <!-- Left Section: Details -->
+    <section class="flex flex-col gap-6 lg:gap-8 w-full lg:w-1/2 animate-LTR" style="animation-delay: 0.1s;">
+      
+      <!-- Project Number -->
+      <div class="text-6xl lg:text-8xl font-extrabold text-transparent stroke-text drop-shadow-md">
+        @if(selectedProject + 1 < 10) {
+          0{{ selectedProject + 1 }}
+        } @else {
+          {{ selectedProject + 1 }}
         }
       </div>
-      <div class="proj-name">{{ projects[selectedProject].name }}</div>
-      <div class="proj-desc">{{ projects[selectedProject].description }}</div>
-      <div class="proj-skills">
-        @for(tool of projects[selectedProject].tools;track tool; let i =
-        $index){
-        <span>{{ tool }}</span>
-        @if(i != projects[selectedProject].tools.length-1){
-        <span>,&nbsp;</span>
-        }}
+
+      <!-- Project Name -->
+      <h2 class="text-4xl lg:text-5xl font-bold text-white tracking-tight hover:text-theme-green transition-colors duration-300">
+        {{ projects[selectedProject].name }}
+      </h2>
+
+      <!-- Text Frame Container to Prevent Jumping -->
+      <div class="flex flex-col gap-4 h-[200px] lg:h-[180px] overflow-y-auto custom-scrollbar pr-2">
+        <!-- Project Description -->
+        <p class="text-gray-400 leading-relaxed text-sm lg:text-base max-w-lg">
+          {{ projects[selectedProject].description }}
+        </p>
+
+        <!-- Project Tools -->
+        <div class="flex flex-wrap text-theme-green font-medium tracking-wider text-sm lg:text-base gap-1">
+          @for(tool of projects[selectedProject].tools; track tool; let i = $index) {
+            <span>{{ tool }}</span>
+            @if(i != projects[selectedProject].tools.length - 1) {
+              <span>,&nbsp;</span>
+            }
+          }
+        </div>
       </div>
-      <hr style="border: 2px solid #353545" />
-      <div class="proj-links">
-        <a [href]="projects[selectedProject].projectLink" target="_blank">
-          <div class="link">
-            <ng-icon name="bootstrapArrowUpRight" />
+
+      <hr class="border-t-2 border-[#353545] w-full my-2" />
+
+      <!-- Links -->
+      <div class="flex items-center gap-4">
+        <a [href]="projects[selectedProject].projectLink" target="_blank" class="group">
+          <div class="flex justify-center items-center w-14 h-14 rounded-full bg-theme-black2 shadow-lg hover:bg-theme-green hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-theme-green text-gray-300 group-hover:text-theme-black group-hover:shadow-[0_0_15px_rgba(0,255,153,0.5)]">
+            <ng-icon name="bootstrapArrowUpRight" class="text-2xl font-bold"></ng-icon>
           </div>
         </a>
-        <a [href]="projects[selectedProject].projectGithub" target="_blank">
-          <div class="link">
-            <ng-icon name="bootstrapGithub" />
+        <a [href]="projects[selectedProject].projectGithub" target="_blank" class="group">
+          <div class="flex justify-center items-center w-14 h-14 rounded-full bg-theme-black2 shadow-lg hover:bg-theme-green hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-theme-green text-gray-300 group-hover:text-theme-black group-hover:shadow-[0_0_15px_rgba(0,255,153,0.5)]">
+            <ng-icon name="bootstrapGithub" class="text-2xl font-bold"></ng-icon>
           </div>
         </a>
       </div>
     </section>
-    <section class="projects-section2">
-      <div class="img-container">
+
+    <!-- Right Section: Image & Navigation -->
+    <section class="flex flex-col gap-6 w-full lg:w-1/2 animate-RTL relative z-10" style="animation-delay: 0.3s;">
+      
+      <!-- Subtle Glow Effect -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-theme-green rounded-full mix-blend-multiply filter blur-[100px] opacity-10 pointer-events-none"></div>
+
+      <!-- Project Image -->
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-800 shadow-2xl bg-theme-black2 group cursor-pointer group hover:border-theme-green/50 transition-colors">
+        <div class="absolute inset-0 bg-theme-green/10 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
         <img
           [src]="projects[selectedProject].projectImage"
           alt="Project image"
-          class="project-img"
+          class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700 ease-in-out"
         />
       </div>
-      <div class="btns">
+
+      <!-- Navigation Buttons -->
+      <div class="flex justify-end items-center gap-4 mt-2 pr-2">
         <button
-          [class]="{
-            previous: selectedProject != 0,
-            notActive: selectedProject == 0
-          }"
+          class="flex justify-center items-center w-12 h-12 rounded-full border border-theme-green transition-all duration-300"
+          [class]="selectedProject != 0 ? 'bg-theme-black2 text-theme-green hover:bg-theme-green hover:text-theme-black shadow-[0_0_10px_rgba(0,255,153,0.2)] hover:shadow-[0_0_15px_rgba(0,255,153,0.5)] cursor-pointer' : 'bg-transparent text-gray-700 border-gray-700 cursor-not-allowed opacity-50'"
           (click)="previous()"
+          [disabled]="selectedProject == 0"
         >
-          <ng-icon name="bootstrapArrowLeft" />
+          <ng-icon name="bootstrapArrowLeft" class="text-xl font-bold"></ng-icon>
         </button>
         <button
-          [class]="{
-            previous: selectedProject != projects.length - 1,
-            notActive: selectedProject == projects.length - 1
-          }"
+          class="flex justify-center items-center w-12 h-12 rounded-full border border-theme-green transition-all duration-300"
+          [class]="selectedProject != projects.length - 1 ? 'bg-theme-black2 text-theme-green hover:bg-theme-green hover:text-theme-black shadow-[0_0_10px_rgba(0,255,153,0.2)] hover:shadow-[0_0_15px_rgba(0,255,153,0.5)] cursor-pointer' : 'bg-transparent text-gray-700 border-gray-700 cursor-not-allowed opacity-50'"
           (click)="next()"
+          [disabled]="selectedProject == projects.length - 1"
         >
-          <ng-icon name="bootstrapArrowRight" />
+          <ng-icon name="bootstrapArrowRight" class="text-xl font-bold"></ng-icon>
         </button>
       </div>
     </section>
-  </main>
+    
+  </div>
 </main>

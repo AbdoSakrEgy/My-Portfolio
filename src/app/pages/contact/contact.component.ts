@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { bootstrapTelephoneFill } from '@ng-icons/bootstrap-icons';
+import { bootstrapTelephoneFill, bootstrapWhatsapp } from '@ng-icons/bootstrap-icons';
 import { simpleGmail, simpleGooglemaps } from '@ng-icons/simple-icons';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 import { Validators } from '@angular/forms';
@@ -13,7 +13,7 @@ import emailjs, { type EmailJSResponseStatus } from '@emailjs/browser';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
   viewProviders: [
-    provideIcons({ bootstrapTelephoneFill, simpleGmail, simpleGooglemaps }),
+    provideIcons({ bootstrapTelephoneFill, bootstrapWhatsapp, simpleGmail, simpleGooglemaps }),
   ],
 })
 export class ContactComponent {

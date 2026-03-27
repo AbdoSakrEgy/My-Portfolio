@@ -1,17 +1,22 @@
-<!-- navbar-desktop-view -->
-<main class="navbar-container1" id="navbar-desktop-view">
-  <main class="navbar-container2">
-    <section class="navbar-section1">
-      <span class="name">Abdulrahim</span>
-      <span class="dot">.</span>
-    </section>
-    <section class="navbar-section2">
-      <a href="#home" class="link">Home</a>
-      <a href="#projects" class="link">Projects</a>
-      <a href="#resume" class="link">Resume</a>
-      <a href="#contact" class="link">Contact</a>
-    </section>
-  </main>
-</main>
-<!-- navbar-mobile-view -->
-<app-mobile-navbar id="navbar-mobile-view"></app-mobile-navbar>
+<header class="fixed top-0 left-0 w-full z-50 bg-theme-black font-main transition-all h-20 flex items-center shadow-lg">
+  <div class="container mx-auto px-6 h-full flex justify-between items-center">
+    
+    <!-- Logo (Visible everywhere) -->
+    <a href="#home" class="flex items-end">
+      <span class="text-3xl font-bold tracking-tight text-white">Abdulrahim</span>
+      <span class="text-3xl font-extrabold text-theme-green">.</span>
+    </a>
+
+    <!-- Desktop Nav (Hidden on mobile) -->
+    <nav class="hidden lg:flex items-center gap-8">
+      <a href="#home" class="cursor-pointer text-gray-300 hover:text-theme-green transition-colors font-medium">Home</a>
+      <a href="#projects" class="cursor-pointer text-gray-300 hover:text-theme-green transition-colors font-medium">Projects</a>
+      <a href="#resume" class="cursor-pointer text-gray-300 hover:text-theme-green transition-colors font-medium">Resume</a>
+      <a href="#contact" class="cursor-pointer text-gray-300 hover:text-theme-green transition-colors font-medium">Contact</a>
+    </nav>
+
+    <!-- Mobile Nav Component (Hidden on desktop) -->
+    <app-mobile-navbar class="block lg:hidden"></app-mobile-navbar>
+    
+  </div>
+</header>

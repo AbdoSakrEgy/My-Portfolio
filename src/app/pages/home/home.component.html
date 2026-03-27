@@ -1,33 +1,28 @@
-<main class="home-container1" id="home">
-  <main class="home-container2">
-    <section class="home-section1">
-      <aside class="personal-info">
-        <div class="jobDesc">
-          <span class="jobTitle">Fullstack Web developer</span>
-          <span class="jobGreeting">Hello I'm</span>
-          <span class="name">Abdulrahim</span>
+<main class="min-h-screen pt-24 pb-12 flex justify-center items-center font-main" id="home">
+  <div class="container mx-auto px-6 flex flex-col justify-around w-full h-full gap-16 lg:gap-24">
+    <!-- Section 1: Intro -->
+    <section class="flex flex-col-reverse lg:flex-row justify-between items-center gap-12 lg:gap-8">
+      
+      <!-- Info Side -->
+      <aside class="flex flex-col items-center lg:items-start w-full lg:w-1/2 gap-8 text-center lg:text-left">
+        <div class="flex flex-col gap-2">
+          <span class="text-lg text-gray-400 font-medium tracking-wider animate-appear" style="animation-delay: 0.1s;">Full Stack Developer</span>
+          <div class="flex flex-col gap-2 font-main font-normal text-6xl lg:text-[80px] leading-none">
+            <span class="animate-appear text-white" style="animation-delay: 0.2s;">Hello I'm</span>
+            <span class="animate-appear text-theme-green" style="animation-delay: 0.3s;">Abdulrahim</span>
+          </div>
         </div>
-        <div class="about">
-          <span>
-            Full-stack Web Developer specializing in Angular, React, and
-            Node.js.
-          </span>
-          <span>
-            Expert in building responsive and user- friendly web applications.
-            Strong frontends focus with solid backend experience in Node.js.
-          </span>
-          <span>
-            Passionate about clean code and delivering high-quality solutions.
-          </span>
+        <div class="flex flex-col gap-3 text-gray-400 max-w-lg leading-relaxed animate-appear" style="animation-delay: 0.3s;">
+          <p>Full-stack Web Developer specializing in Angular, Node.js, and Modern JS frameworks.</p>
+          <p>Expert in building responsive and user-friendly web applications. Strong frontend focus with solid backend experience in scalable architectures.</p>
+          <p>Passionate about clean code and delivering high-quality solutions.</p>
         </div>
-        <div class="contact">
-          <a
-            href="https://drive.google.com/file/d/1K-E076hzZ7Sz_RVDBWqlLTcN3lOjv_iA/view?usp=drive_link"
-            target="_blank"
-          >
+        
+        <div class="flex flex-wrap justify-center lg:justify-start items-center gap-6 mt-4 animate-appear" style="animation-delay: 0.4s;">
+          <a href="https://drive.google.com/file/d/1K-E076hzZ7Sz_RVDBWqlLTcN3lOjv_iA/view" target="_blank">
             <div class="cvBTN">
-              <span class="mr-2">SHOW CV</span>
-              <div class="face-container">
+              <span class="mr-2 font-bold">SHOW CV</span>
+              <div class="face-container hidden lg:inline-flex">
                 <div class="eyes-container">
                   <div #leftEyeContainer class="eye-container">
                     <div class="eye">
@@ -44,80 +39,77 @@
               </div>
             </div>
           </a>
-          <a href="https://github.com/AbdoSakrEgy" target="_blank">
-            <div class="icon">
-              <ng-icon name="bootstrapGithub" />
-            </div>
+          <a href="https://github.com/AbdoSakrEgy" target="_blank" class="flex justify-center items-center w-12 h-12 rounded-full border-2 border-theme-green text-theme-green transition-all duration-300 hover:bg-theme-green hover:text-theme-black hover:shadow-[0_0_15px_rgba(0,255,153,0.5)]">
+            <ng-icon name="bootstrapGithub" class="text-xl" />
           </a>
-          <a
-            href="https://www.linkedin.com/in/abdulrahim-sakr-336937258/"
-            target="_blank"
-          >
-            <div class="icon">
-              <ng-icon name="bootstrapLinkedin" />
-            </div>
+          <a href="https://www.linkedin.com/in/abdulrahim-sakr-336937258/" target="_blank" class="flex justify-center items-center w-12 h-12 rounded-full border-2 border-theme-green text-theme-green transition-all duration-300 hover:bg-theme-green hover:text-theme-black hover:shadow-[0_0_15px_rgba(0,255,153,0.5)]">
+            <ng-icon name="bootstrapLinkedin" class="text-xl" />
           </a>
         </div>
       </aside>
-      <aside class="personal-avatar">
-        <svg class="circle1" viewBox="0 0 120 120">
-          <circle
-            class="border1"
-            cx="60"
-            cy="60"
-            r="50"
-            fill="none"
-            stroke="#00ff99"
-            stroke-width="5"
-            stroke-dasharray="10 15 20 25 30 35"
-            stroke-linecap="round"
-          ></circle>
-          <clipPath id="circleMask">
-            <circle cx="60" cy="60" r="49"></circle>
-          </clipPath>
-          <image
-            href="../../../assets/PersonalImage.png"
-            x="10"
-            y="10"
-            width="100"
-            height="100"
-            clip-path="url(#circleMask)"
-          />
-        </svg>
+      
+      <!-- Avatar Side -->
+      <aside class="flex justify-center items-center w-full lg:w-1/2 animate-appear" style="animation-delay: 0.5s;">
+        <div class="relative w-64 h-64 lg:w-[400px] lg:h-[400px]">
+          <svg class="circle1" viewBox="0 0 120 120">
+            <circle
+              class="border1"
+              cx="60"
+              cy="60"
+              r="50"
+              fill="none"
+              stroke="#00ff99"
+              stroke-width="2"
+              stroke-dasharray="10 15 20 25 30 35"
+              stroke-linecap="round"
+            ></circle>
+            <clipPath id="circleMask">
+              <circle cx="60" cy="60" r="49"></circle>
+            </clipPath>
+            <image
+              href="../../../assets/PersonalImage.png"
+              x="10"
+              y="10"
+              width="100"
+              height="100"
+              clip-path="url(#circleMask)"
+              class="opacity-90 transition-opacity hover:opacity-100 duration-500"
+            />
+          </svg>
+        </div>
       </aside>
     </section>
-    <section class="home-section2">
-      <div class="stats">
-        <div class="statsNumber">1</div>
-        <div class="statsInfo">
+    
+    <!-- Section 2: Stats -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-12 w-full animate-appear" style="animation-delay: 0.6s;">
+      <div class="flex items-center gap-4">
+        <div class="text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-white min-w-[3rem]">{{ yearsOpExp }}</div>
+        <div class="flex flex-col justify-center text-sm lg:text-base text-gray-400 font-medium whitespace-nowrap leading-tight">
           <span>Years of</span>
           <span>experience</span>
         </div>
       </div>
-
-      <div class="stats">
-        <div class="statsNumber">3</div>
-        <div class="statsInfo">
+      <div class="flex items-center gap-4">
+        <div class="text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-white min-w-[3rem]">{{ techMastered }}</div>
+        <div class="flex flex-col justify-center text-sm lg:text-base text-gray-400 font-medium whitespace-nowrap leading-tight">
           <span>Technologies</span>
           <span>mastered</span>
         </div>
       </div>
-
-      <div class="stats">
-        <div class="statsNumber">3</div>
-        <div class="statsInfo">
-          <span>Intenships</span>
+      <div class="flex items-center gap-4">
+        <div class="text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-white min-w-[3rem]">{{ internships }}</div>
+        <div class="flex flex-col justify-center text-sm lg:text-base text-gray-400 font-medium whitespace-nowrap leading-tight">
+          <span>Internships</span>
           <span>completed</span>
         </div>
       </div>
-
-      <div class="stats">
-        <div class="statsNumber">8</div>
-        <div class="statsInfo">
+      <div class="flex items-center gap-4">
+        <div class="text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-white min-w-[3rem]">{{ projectsCompleted }}</div>
+        <div class="flex flex-col justify-center text-sm lg:text-base text-gray-400 font-medium whitespace-nowrap leading-tight">
           <span>Projects</span>
           <span>completed</span>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </main>

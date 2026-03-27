@@ -1,38 +1,33 @@
-<main class="mobileNavbar-container1">
-  <main class="mobileNavbar-container2">
-    <section class="mobileNavbar-section1">
-      <span class="name">Abdulrahim</span>
-      <span class="dot">.</span>
-    </section>
-    <section class="mobileNavbar-section2">
-      <button class="menu" (click)="openCloseOverlayMenu()">
-        <ng-icon name="ionMenu" />
-      </button>
-    </section>
-  </main>
-</main>
+<!-- Hamburger Button (Logo is handled by parent NavBar) -->
+<button class="text-4xl text-gray-300 hover:text-theme-green transition-colors mt-2" (click)="openCloseOverlayMenu()">
+  <ng-icon name="ionMenu" />
+</button>
 
 @if(isOverlayMenu){
 <!-- overlay-menu -->
-<main class="menu-container1">
-  <main class="menu-container2">
-    <button (click)="openCloseOverlayMenu()" class="menu-section1">
+<div class="fixed top-0 right-0 w-[70vw] h-full bg-theme-black z-[60] shadow-2xl transition-transform">
+  <div class="flex flex-col h-full">
+    <!-- Close Button -->
+    <button (click)="openCloseOverlayMenu()" class="self-end p-6 text-4xl text-gray-300 hover:text-theme-green transition-colors">
       <ng-icon name="ionClose" />
     </button>
-    <div class="menu-section2">
-      <span class="name">Abdulrahim</span>
-      <span class="dot">.</span>
+
+    <!-- Mobile Logo -->
+    <div class="flex justify-center items-end mt-4">
+      <span class="text-3xl font-bold tracking-tight text-white">Abdulrahim</span>
+      <span class="text-3xl font-extrabold text-theme-green">.</span>
     </div>
-    <div class="menu-section3">
-      <a href="#home" class="link">Home</a>
-      <a href="#projects" class="link">Projects</a>
-      <a href="#resume" class="link">Resume</a>
-      <a href="#contact" class="link">Contact</a>
+
+    <!-- Mobile Links -->
+    <div class="flex flex-col items-center gap-8 mt-16">
+      <a href="#home" (click)="openCloseOverlayMenu()" class="text-2xl text-gray-300 hover:text-theme-green transition-colors font-medium">Home</a>
+      <a href="#projects" (click)="openCloseOverlayMenu()" class="text-2xl text-gray-300 hover:text-theme-green transition-colors font-medium">Projects</a>
+      <a href="#resume" (click)="openCloseOverlayMenu()" class="text-2xl text-gray-300 hover:text-theme-green transition-colors font-medium">Resume</a>
+      <a href="#contact" (click)="openCloseOverlayMenu()" class="text-2xl text-gray-300 hover:text-theme-green transition-colors font-medium">Contact</a>
     </div>
-  </main>
-</main>
-<!-- blure -->
-<main class="blure-container1" (click)="openCloseOverlayMenu()">
-  <main class="blure-container2"></main>
-</main>
-}@else { }
+  </div>
+</div>
+
+<!-- Full Screen Blur Overlay -->
+<div class="fixed inset-0 z-[50] bg-theme-black/50 backdrop-blur-sm" (click)="openCloseOverlayMenu()"></div>
+}

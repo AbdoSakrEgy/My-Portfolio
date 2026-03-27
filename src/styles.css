@@ -2,25 +2,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @font-face {
   font-family: "MainFont";
   src: url("./assets/Fonts/FiraMono-Regular.ttf") format("truetype");
 }
 
-/*
-main color codes
-black : #1c1c22
-black2 :#2a2a33
-gray : 
-green : #00ff99
-green2 : #00e187
-*/
-
-html,
-body {
+html {
+  scroll-behavior: smooth;
   height: 100%;
 }
+
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  height: 100%;
+  @apply bg-theme-black text-gray-200 font-roboto;
 }
+
+/* Common animations used globally */
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-appear { animation: appear 0.6s ease-out forwards; }
