@@ -41,7 +41,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.animateValue('yearsOpExp', 2, 1500);
-    this.animateValue('techMastered', 8, 1500);
+    this.animateValue('techMastered', 5, 1500);
     this.animateValue('internships', 3, 1500);
     this.animateValue('projectsCompleted', 12, 1500);
   }

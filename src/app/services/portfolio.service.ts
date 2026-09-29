@@ -9,67 +9,209 @@ export interface Project {
   projectLink: string;
 }
 
-export interface Experience { date: string; title: string; company: string; certificate?: string; }
-export interface Education { date: string; degree: string; school: string; certificates?: {name: string, url: string}[]; }
-export interface Certification { year: string; title: string; org: string; certificate: string; }
-export interface Skill { name: string; icon: string; }
-export interface AboutInfo { name: string; value: string; }
+export interface Experience {
+  date: string;
+  title: string;
+  company: string;
+  certificate?: string;
+}
+export interface Education {
+  date: string;
+  degree: string;
+  school: string;
+  certificates?: { name: string; url: string }[];
+}
+export interface Certification {
+  year: string;
+  title: string;
+  org: string;
+  certificate: string;
+}
+export interface Skill {
+  name: string;
+  icon: string;
+}
+export interface AboutInfo {
+  name: string;
+  value: string;
+}
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PortfolioService {
-
   getExperience(): Experience[] {
     return [
-      { date: 'jul 2025 - Present', title: 'MEARN Developer Trainee', company: 'ITI' },
-      { date: 'apr 2025 - Present', title: 'NodeJS Developer Trainee', company: 'Route' },
-      { date: 'mar 2021 - sep 2021', title: 'Frontend Developer Trainee', company: 'EBDAA Company', certificate: 'https://drive.google.com/file/d/1P58YHFc3vq8D0Yyd5qAZo27yieHNY043/view?usp=drive_link' }
+      {
+        date: 'jan 2026 - present',
+        title: 'Full Stack Developer',
+        company: 'NIT',
+      },
+      {
+        date: 'jul 2025 - des 2025',
+        title: 'MEARN Developer Trainee',
+        company: 'ITI',
+      },
+      {
+        date: 'apr 2025 - nov 2025',
+        title: 'NodeJS Developer Trainee',
+        company: 'Route',
+        certificate:
+          'https://drive.google.com/file/d/1P6iSg2Qkb0jx8drt-8dUhBs1EWVnRi8_/view?usp=drive_link',
+      },
+      {
+        date: 'mar 2021 - sep 2021',
+        title: 'Frontend Developer Trainee',
+        company: 'EBDAA',
+        certificate:
+          'https://drive.google.com/file/d/1P58YHFc3vq8D0Yyd5qAZo27yieHNY043/view?usp=drive_link',
+      },
     ];
   }
 
   getEducation(): Education[] {
     return [
-      { date: '2020 - 2023', degree: 'Bachelor\'s degree', school: 'Computers and Informatics - Tanta University - Egypt', certificates: [{name: 'certificate', url: 'https://drive.google.com/file/d/1fCp-zR4yhHN8mEExUTHmAaQO5AjtZZqr/view?usp=drive_link'}] },
-      { date: '2017 - 2019', degree: 'High school diploma', school: 'ElShaheed Ahmed Nabil School- Egypt', certificates: [{name: 'certificate 1', url: 'https://drive.google.com/file/d/1dFxtH-zjZ4HBshs6sgvFS819AhQsW8aL/view?usp=drive_link'}, {name: 'certificate 2', url: 'https://drive.google.com/file/d/18reSV3MomtVeHYHSHJ61MuYyP_bgJH_3/view?usp=drive_link'}] },
-      { date: '2014 - 2016', degree: 'Mid School degree', school: 'Major General AlAzab Saad School - Egypt' }
+      {
+        date: '2020 - 2023',
+        degree: "Bachelor's degree",
+        school: 'Computers and Informatics - Tanta University - Egypt',
+        certificates: [
+          {
+            name: 'certificate',
+            url: 'https://drive.google.com/file/d/1fCp-zR4yhHN8mEExUTHmAaQO5AjtZZqr/view?usp=drive_link',
+          },
+        ],
+      },
+      {
+        date: '2017 - 2019',
+        degree: 'High school diploma',
+        school: 'ElShaheed Ahmed Nabil School- Egypt',
+        certificates: [
+          {
+            name: 'certificate 1',
+            url: 'https://drive.google.com/file/d/1dFxtH-zjZ4HBshs6sgvFS819AhQsW8aL/view?usp=drive_link',
+          },
+          {
+            name: 'certificate 2',
+            url: 'https://drive.google.com/file/d/18reSV3MomtVeHYHSHJ61MuYyP_bgJH_3/view?usp=drive_link',
+          },
+        ],
+      },
+      {
+        date: '2014 - 2016',
+        degree: 'Mid School degree',
+        school: 'Major General AlAzab Saad School - Egypt',
+      },
     ];
   }
 
   getCertifications(): Certification[] {
     return [
-      { year: '2025', title: 'Getting started as a freelancer (khamsat)', org: 'MaharaTech', certificate: 'https://drive.google.com/file/d/1KqhA83cNSnUR_RGIFo9QEjHS2XSr-KgY/view' },
-      { year: '2025', title: 'Getting started as a freelancer (Upwork)', org: 'MaharaTech', certificate: 'https://drive.google.com/open?id=1CvO-ChVYbPIU-mxAjTFaCaW3gS01o31R&usp=drive_fs' },
-      { year: '2025', title: 'Getting started as a freelancer (Mostaql)', org: 'MaharaTech', certificate: 'https://drive.google.com/open?id=1kELM6xanKhnt8v_bE0BKzdhgRj6N6n0l&usp=drive_fs' },
-      { year: '2025', title: 'Freelancing Basics', org: 'MaharaTech', certificate: 'https://drive.google.com/file/d/1CxFLdSm6BWeojwROyR0CHvxuWj6u7EJy/view?usp=sharing' },
-      { year: '2025', title: 'Angular', org: 'Sololearn', certificate: 'https://drive.google.com/open?id=1r_mnQyN99IJh948nxZEZ82Ueuba9sUJI&usp=drive_fs' },
-      { year: '2021', title: 'ReactJS', org: 'MaharaTech', certificate: 'https://drive.google.com/open?id=19mtmVYVRJ7JYPnUe9dEPEg1gD9-smnGR&usp=drive_fs' },
-      { year: '2021', title: 'Frontend ReactJS', org: 'EBDAA company', certificate: 'hthttps://drive.google.com/open?id=1P58YHFc3vq8D0Yyd5qAZo27yieHNY043&usp=drive_fs' }
+      {
+        year: '2026',
+        title: 'English Language (Beg 2)',
+        org: 'GateWay',
+        certificate:
+          'https://drive.google.com/file/d/1GSgeNoQnYi3INg-JSjh22eUGsagAoJJL/view?usp=drive_link',
+      },
+      {
+        year: '2025',
+        title: 'Appout AI Vibes Hackathon',
+        org: 'Appout',
+        certificate:
+          'https://drive.google.com/file/d/1HjSD-g9yHQDwWCC-KDDu1p-zthaCS_EU/view?usp=drive_link',
+      },
+      {
+        year: '2025',
+        title: 'Getting started as a freelancer (khamsat)',
+        org: 'MaharaTech',
+        certificate:
+          'https://drive.google.com/file/d/1KqhA83cNSnUR_RGIFo9QEjHS2XSr-KgY/view',
+      },
+      {
+        year: '2025',
+        title: 'Getting started as a freelancer (Upwork)',
+        org: 'MaharaTech',
+        certificate:
+          'https://drive.google.com/open?id=1CvO-ChVYbPIU-mxAjTFaCaW3gS01o31R&usp=drive_fs',
+      },
+      {
+        year: '2025',
+        title: 'Getting started as a freelancer (Mostaql)',
+        org: 'MaharaTech',
+        certificate:
+          'https://drive.google.com/open?id=1kELM6xanKhnt8v_bE0BKzdhgRj6N6n0l&usp=drive_fs',
+      },
+      {
+        year: '2025',
+        title: 'Freelancing Basics',
+        org: 'MaharaTech',
+        certificate:
+          'https://drive.google.com/file/d/1CxFLdSm6BWeojwROyR0CHvxuWj6u7EJy/view?usp=sharing',
+      },
+      {
+        year: '2025',
+        title: 'Angular',
+        org: 'Sololearn',
+        certificate:
+          'https://drive.google.com/open?id=1r_mnQyN99IJh948nxZEZ82Ueuba9sUJI&usp=drive_fs',
+      },
+      {
+        year: '2021',
+        title: 'ReactJS',
+        org: 'MaharaTech',
+        certificate:
+          'https://drive.google.com/open?id=19mtmVYVRJ7JYPnUe9dEPEg1gD9-smnGR&usp=drive_fs',
+      },
+      {
+        year: '2021',
+        title: 'Frontend ReactJS',
+        org: 'EBDAA company',
+        certificate:
+          'hthttps://drive.google.com/open?id=1P58YHFc3vq8D0Yyd5qAZo27yieHNY043&usp=drive_fs',
+      },
     ];
   }
 
   getSkills(): Skill[] {
     return [
-      { name: 'Angular', icon: 'ionLogoAngular' }, { name: 'NgRx', icon: 'simpleNgrx' },
-      { name: 'TailwindCSS', icon: 'simpleTailwindcss' }, { name: 'React', icon: 'ionLogoReact' },
-      { name: 'Nextjs', icon: 'simpleNextdotjs' }, { name: 'Redux', icon: 'simpleRedux' },
-      { name: 'React router', icon: 'simpleReactrouter' }, { name: 'React hook form', icon: 'simpleReacthookform' },
-      { name: 'DaisyUI', icon: 'simpleDaisyui' }, { name: 'Bootstrap', icon: 'simpleBootstrap' },
-      { name: 'i18next', icon: 'simpleI18next' }, { name: 'NodeJS', icon: 'simpleNodedotjs' },
-      { name: 'Express', icon: 'simpleExpress' }, { name: 'Nest', icon: 'simpleNestjs' },
-      { name: 'GrapQL', icon: 'simpleGraphql' }, { name: 'MySQL', icon: 'simpleMysql' },
-      { name: 'MongoDB', icon: 'simpleMongodb' }, { name: 'Mongoose', icon: 'simpleMongoose' },
-      { name: 'Sequelize', icon: 'simpleSequelize' }, { name: 'Figma', icon: 'simpleFigma' },
-      { name: 'AdobeXD', icon: 'hugeAdobeXd' }, { name: 'Git', icon: 'bootstrapGit' },
-      { name: 'Github', icon: 'simpleGithub' }, { name: 'Postman', icon: 'simplePostman' },
-      { name: 'CleverCloud', icon: 'simpleClevercloud' }, { name: 'phpMyAdmin', icon: 'simplePhpmyadmin' },
-      { name: 'Cloudinary', icon: 'simpleCloudinary' }
+      { name: 'Angular', icon: 'ionLogoAngular' },
+      { name: 'NgRx', icon: 'simpleNgrx' },
+      { name: 'TailwindCSS', icon: 'simpleTailwindcss' },
+      { name: 'React', icon: 'ionLogoReact' },
+      { name: 'Nextjs', icon: 'simpleNextdotjs' },
+      { name: 'Redux', icon: 'simpleRedux' },
+      { name: 'React router', icon: 'simpleReactrouter' },
+      { name: 'React hook form', icon: 'simpleReacthookform' },
+      { name: 'DaisyUI', icon: 'simpleDaisyui' },
+      { name: 'Bootstrap', icon: 'simpleBootstrap' },
+      { name: 'i18next', icon: 'simpleI18next' },
+      { name: 'NodeJS', icon: 'simpleNodedotjs' },
+      { name: 'Express', icon: 'simpleExpress' },
+      { name: 'Nest', icon: 'simpleNestjs' },
+      { name: 'GrapQL', icon: 'simpleGraphql' },
+      { name: 'MySQL', icon: 'simpleMysql' },
+      { name: 'MongoDB', icon: 'simpleMongodb' },
+      { name: 'Mongoose', icon: 'simpleMongoose' },
+      { name: 'Sequelize', icon: 'simpleSequelize' },
+      { name: 'Figma', icon: 'simpleFigma' },
+      { name: 'AdobeXD', icon: 'hugeAdobeXd' },
+      { name: 'Git', icon: 'bootstrapGit' },
+      { name: 'Github', icon: 'simpleGithub' },
+      { name: 'Postman', icon: 'simplePostman' },
+      { name: 'CleverCloud', icon: 'simpleClevercloud' },
+      { name: 'phpMyAdmin', icon: 'simplePhpmyadmin' },
+      { name: 'Cloudinary', icon: 'simpleCloudinary' },
+      { name: 'Moodle', icon: 'simpleMoodle' },
+      { name: 'Generative AI for Web Developers', icon: 'simpleGooglegemini' },
+      { name: 'Software Documentation', icon: 'simpleMdbook' },
     ];
   }
 
   getAboutMe() {
     return {
-      description: 'Frontend web developer with over 1 year in industry. Skilled in a variety of web technologies, including Angular, Reactjs, Tailwindcss, Redux ToolKit and more. Hold a Bachelor\'s degree in Computer Science from Tanta University. Trying to do my best.',
+      description:
+        "Frontend web developer with over 1 year in industry. Skilled in a variety of web technologies, including Angular, Reactjs, Tailwindcss, Redux ToolKit and more. Hold a Bachelor's degree in Computer Science from Tanta University. Trying to do my best.",
       info: [
         { name: 'Name', value: 'Abdulrahim Sakr' },
         { name: 'Experience', value: '+1 Year' },
@@ -77,8 +219,8 @@ export class PortfolioService {
         { name: 'Nationality', value: 'Egyptian' },
         { name: 'Phone', value: '(+20) 1007137667' },
         { name: 'Email', value: 'abdulrahimsakr01@gmail.com' },
-        { name: 'Languages', value: 'Arabic, English' }
-      ]
+        { name: 'Languages', value: 'Arabic, English' },
+      ],
     };
   }
 
@@ -209,7 +351,8 @@ export class PortfolioService {
         tools: ['Angular', 'AngularMaterial', 'Tailwindcss', 'ngx-charts'],
         projectImage:
           '../../../assets/ProjectsImage/BusinessManagement-admin.png',
-        projectGithub: 'https://github.com/AbdoSakrEgy/BusinessManagement-admin',
+        projectGithub:
+          'https://github.com/AbdoSakrEgy/BusinessManagement-admin',
         projectLink: 'https://business-management-admin.vercel.app/dashboard',
       },
       {
@@ -220,6 +363,26 @@ export class PortfolioService {
         projectImage: '../../../assets/ProjectsImage/user-info.png',
         projectGithub: 'https://github.com/AbdoSakrEgy/InfoViewer-2',
         projectLink: 'https://infoviewer-2.netlify.app',
+      },
+      {
+        name: 'TawreedatGo',
+        description:
+          'A purchase request platform connecting customers with couriers, with price offers, order management, and delivery workflows.',
+        tools: ['NodeJS', 'Express', 'TS', 'SQL', 'Prisma', 'NextJS'],
+        projectImage: '../../../assets/ProjectsImage/TawreedatGo.webp',
+        projectGithub:
+          'https://play.google.com/store/apps/details?id=com.nit.tawreedat.go&hl=en_US',
+        projectLink:
+          'https://play.google.com/store/apps/details?id=com.nit.tawreedat.go&hl=en_US',
+      },
+      {
+        name: 'EAAC',
+        description:
+          'An e-learning platform built on Moodle for managing courses, learners, assessments, and educational content.',
+        tools: ['Moodle', 'PHP', 'Docker'],
+        projectImage: '../../../assets/ProjectsImage/EAAC.png',
+        projectGithub: '',
+        projectLink: '',
       },
     ];
   }

@@ -27,6 +27,9 @@ import {
   simplePhpmyadmin,
   simpleFigma,
   simpleCloudinary,
+  simpleMoodle,
+  simpleGooglegemini,
+  simpleMdbook,
 } from '@ng-icons/simple-icons';
 import {
   MAT_DIALOG_DATA,
@@ -71,15 +74,18 @@ import { PortfolioService } from '../../services/portfolio.service';
       simplePhpmyadmin,
       simpleFigma,
       simpleCloudinary,
+      simpleMoodle,
+      simpleGooglegemini,
+      simpleMdbook,
     }),
   ],
   encapsulation: ViewEncapsulation.None, // Disable view encapsulation
 })
 export class ResumeComponent {
   private portfolioService = inject(PortfolioService);
-  
+
   selectedOption = 'experience';
-  
+
   experience = this.portfolioService.getExperience();
   education = this.portfolioService.getEducation();
   certifications = this.portfolioService.getCertifications();
