@@ -1,46 +1,37 @@
-import { Component, OnInit } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  bootstrapGithub,
-  bootstrapArrowUpRight,
-  bootstrapArrowLeft,
-  bootstrapArrowRight,
-} from '@ng-icons/bootstrap-icons';
-import { PortfolioService, Project } from '../../services/portfolio.service';
-
+import { Component, Input, inject, ElementRef, ViewChild } from '@angular/core';
+import { PortfolioService } from '../../services/portfolio.service';
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [NgIcon],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
-  viewProviders: [
-    provideIcons({
-      bootstrapGithub,
-      bootstrapArrowUpRight,
-      bootstrapArrowLeft,
-      bootstrapArrowRight,
-    }),
-  ],
 })
-export class ProjectsComponent implements OnInit {
-  selectedProject = 0;
-  projects: Project[] = [];
-  
-  constructor(private portfolioService: PortfolioService) {}
-  
-  ngOnInit() {
-    this.projects = this.portfolioService.getProjects();
+export class ProjectsComponent {
+  @Input() future = false;
+  @ViewChild('files') files!: ElementRef<HTMLElement>;
+  readonly items = inject(PortfolioService).getProjects();
+  index = -1;
+  previousImage = '';
+  direction = 1;
+  private offset = 0;
+  select(index: number) {
+    const files = this.files.nativeElement;
+    if (this.index < 0) this.offset = files.scrollTop;
+    const previous = this.index;
+    this.previousImage = previous < 0 ? '' : this.items[previous].projectImage;
+    this.index = index;
+    requestAnimationFrame(() => {
+      if (index < 0) {
+        files.scrollTop = this.offset;
+        files.querySelectorAll('button')[previous]?.focus({ preventScroll: true });
+      } else {
+        files.scrollTop = 0;
+        if (previous < 0) files.querySelector('h2')?.focus({ preventScroll: true });
+      }
+    });
   }
-
-  previous() {
-    if (this.selectedProject > 0) {
-      this.selectedProject--;
-    }
-  }
-  next() {
-    if (this.selectedProject < this.projects.length - 1) {
-      this.selectedProject++;
-    }
+  step(by: number) {
+    this.direction = by;
+    this.select((this.index + this.items.length + by) % this.items.length);
   }
 }

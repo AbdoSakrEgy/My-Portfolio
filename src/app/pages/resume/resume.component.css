@@ -1,14 +1,156 @@
-/* Overridden with Tailwind */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
+.title {
+  font-size: clamp(32px, 4vw, 48px);
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #1c1c22; 
+.tabs button {
+  background: none;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px dotted var(--edge);
+  padding: 12px 6px;
+  color: inherit;
+  font:
+    20px Georgia,
+    serif;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #2a2a33; 
-  border-radius: 4px;
+.tabs button span {
+  font:
+    13px Consolas,
+    monospace;
+  padding: 5px 9px;
+  border-left: 4px solid var(--tone);
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #00ff99; 
+.tabs button:hover,
+.tabs button.on {
+  translate: 0;
+  box-shadow: none;
+  background: #b98b4333;
+  color: var(--ink);
+}
+.tabs button.on:after {
+  margin-left: auto;
+}
+article {
+  animation: none;
+  scrollbar-width: none;
+  overflow-x: hidden;
+}
+article::-webkit-scrollbar {
+  display: none;
+}
+.sheet {
+  animation: leaf 220ms ease-out;
+}
+@keyframes leaf {
+  from {
+    translate: 0 4px;
+    opacity: 0;
+  }
+}
+.console {
+  grid-template-columns: 32% 68%;
+  background: #041925;
+  border-radius: 14px;
+}
+.console aside {
+  background: #0d3040;
+  border-radius: 14px 0 0 14px;
+  padding: 32px 20px;
+}
+.console .title {
+  font-size: 29px;
+}
+.console .tabs button {
+  font:
+    16px 'Segoe UI',
+    sans-serif;
+  border-radius: 6px;
+  border: 0;
+  padding: 11px 6px;
+  gap: 10px;
+}
+.console .tabs button.on {
+  background: #144650;
+}
+.console .sheet {
+  animation: reveal 0.4s ease-out;
+}
+.console .entry {
+  position: relative;
+  margin-left: 6px;
+  padding-left: 26px;
+  border: 0;
+  border-left: 1px solid #448697;
+}
+.console .entry:before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  background: #8ce4df;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #55e8ed;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@media (max-width: 700px), (max-height: 490px) {
+  .tabs button span,
+  .tabs button.on:after {
+    display: none;
+  }
+  .tabs button,
+  .console .tabs button {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .console aside {
+    padding: 18px;
+    border-radius: 12px;
+  }
+  .title,
+  .console .title {
+    font-size: 24px;
+  }
+}
+
+.spread:not(.console) .title {
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.spread:not(.console) .records {
+  margin-left: 6px;
+  border-left: 1px solid #a66d39;
+  padding-left: 22px;
+}
+.spread:not(.console) .entry {
+  position: relative;
+  border: 0;
+}
+.spread:not(.console) .entry::before,
+.spread:not(.console) .records:not(:has(.entry))::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 16px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #9b622d;
+  background: #8d3722;
+  box-shadow: inset 0 0 0 2px #f7e9c9;
+  border-radius: 50%;
+}
+.spread:not(.console) .records:not(:has(.entry)) {
+  position: relative;
+}
+.spread:not(.console) .records:not(:has(.entry))::before {
+  left: -5px;
 }

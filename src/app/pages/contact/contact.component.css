@@ -1,1 +1,184 @@
-/* Overridden with Tailwind */
+aside,
+article {
+  position: relative;
+  padding-top: 72px;
+}
+aside small {
+  position: absolute;
+  top: 34px;
+}
+h2 {
+  font-size: clamp(21px, 3vw, 32px);
+  white-space: nowrap;
+  margin-bottom: 30px;
+}
+.line {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--edge);
+  min-height: 57px;
+  padding: 8px 0;
+  font-size: clamp(14px, 1.65vw, 18px);
+}
+.line a {
+  margin: 0;
+  color: inherit;
+  font-weight: normal;
+  text-decoration: none;
+}
+.line a:hover {
+  text-decoration: underline;
+  color: var(--ink);
+}
+.line button {
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+}
+.line button:hover {
+  background: #b18f5528;
+}
+.line ng-icon,
+.feedback {
+  color: var(--ink);
+}
+.feedback {
+  font: 13px system-ui;
+  margin-top: 8px;
+}
+.bot {
+  position: absolute;
+  left: 40px;
+  bottom: 22px;
+  width: 66px;
+  height: 44px;
+  border-width: 5px;
+}
+.bot i {
+  width: 13%;
+  height: 50%;
+  border-radius: 20px;
+  background: #6effff;
+  box-shadow: 0 0 12px #00f4ff;
+  translate: var(--x, 0) var(--y, 0);
+  transition: translate 0.1s;
+}
+aside:has(.bot) {
+  padding-bottom: 79px;
+}
+.spread:has(:is(input, textarea):focus) .bot {
+  rotate: 7deg;
+}
+.ng-submitted .ng-invalid {
+  outline: 2px solid var(--ink);
+}
+form input,
+form textarea {
+  font:
+    18px/1.55 Tahoma,
+    Arial,
+    sans-serif;
+  text-align: start;
+}
+form label {
+  font-size: 16px;
+  font-family: inherit;
+}
+@media (max-width: 700px), (max-height: 490px) {
+  .spread aside,
+  .spread article {
+    padding-top: 18px;
+  }
+  aside small {
+    position: static;
+  }
+  h2 {
+    margin-bottom: 14px;
+    font-size: clamp(20px, 6vw, 26px);
+  }
+  .line {
+    min-height: 44px;
+    gap: 5px;
+  }
+  .bot {
+    left: auto;
+    right: 28px;
+    top: 10px;
+    width: 44px;
+    height: 30px;
+  }
+  aside:has(.bot) {
+    padding-bottom: 12px;
+  }
+}
+
+.line ng-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  overflow: visible;
+  padding: 0;
+  align-self: center;
+}
+.line a,
+.line span {
+  line-height: 1.55;
+  padding-block: 2px;
+  overflow: visible;
+}
+.line button {
+  line-height: 1;
+}
+:host ::ng-deep ng-icon svg {
+  display: block;
+  overflow: visible;
+  vertical-align: middle;
+}
+.required {
+  color: #bb251c;
+  font: 700 15px/1 Arial, sans-serif;
+  vertical-align: super;
+}
+:host-context(.ai) .required {
+  color: #ff8179;
+}
+.directory {
+  --ink-font: 'Desk Caveat', 'Desk Ruqaa', cursive;
+}
+.directory :is(h2, .line, .feedback, label, input, textarea, output, small) {
+  font-family: var(--ink-font);
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: normal;
+}
+.directory h2 {
+  font-size: clamp(27px, 3.4vw, 40px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.directory .line, .directory form label, .directory form input, .directory form textarea {
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.3;
+}
+.directory .line a { font-weight: inherit; }
+.directory .line :is(a, span) { line-height: 1.25; }
+.directory .line ng-icon { font-size: 18px; }
+.directory .feedback, .directory form output { font-size: 19px; line-height: 1.25; }
+.directory form { gap: 10px; }
+.directory form :is(input, textarea) {
+  line-height: 1.5;
+  padding: 1px 4px 5px;
+}
+.directory form :is(input, textarea):autofill {
+  box-shadow: inset 0 0 0 100px #f8eccf;
+  -webkit-text-fill-color: #332314;
+}
+@media(max-width: 850px) {
+  .directory .line { font-size: 18px; }
+  .directory h2 { font-size: clamp(23px, 6.7vw, 28px); }
+}

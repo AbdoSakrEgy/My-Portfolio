@@ -1,7 +1,194 @@
-<main class="app-container">
-  <app-nav-bar></app-nav-bar>
-  <app-home></app-home>
-  <app-projects></app-projects>
-  <app-resume></app-resume>
-  <app-contact></app-contact>
+<main [class.ai]="future()" (pointermove)="follow($event)">
+  <h1 class="sr">Abdulrahim Sakr — Full Stack Developer</h1>
+  <div #desk class="desk" [class.travel]="busy()" [class.loaded]="ready()">
+    <img class="empty" src="assets/desk/empty.webp" alt="" />
+    @for (i of eras; track i) {
+      <img class="room" [class.later]="i" [src]="'assets/desk/room' + i + '.webp'" alt="" />
+    }
+    <div class="sky"></div>
+    <div class="lamp piece">
+      @for (i of eras; track i) {
+        <img [class.later]="i" [src]="'assets/desk/lamp' + i + '.webp'" alt="" />
+      }
+    </div>
+    <div class="monitor piece">
+      <span class="layer">
+        <img src="assets/desk/monitor0.webp" alt="" />
+        <canvas class="tube" width="760" height="641" aria-hidden="true"></canvas>
+      </span>
+      <span class="layer later">
+        <img src="assets/desk/monitor1.webp" alt="" />
+      </span>
+      <button id="cv" aria-label="View CV" (click)="open('cv')"></button>
+    </div>
+    <div class="keys piece">
+      @for (i of eras; track i) {
+        <img [class.later]="i" [src]="'assets/desk/keys' + i + '.webp'" alt="" />
+      }
+    </div>
+    <button id="projects" class="piece" aria-label="Projects" (pointerenter)="spinIndex()" (click)="open('projects')">
+      <span class="layer">
+        <img src="assets/desk/projects0.webp" alt="" />
+        <span class="disk back"></span><span class="disk front"></span>
+      </span>
+      <span class="layer later">
+        <span class="rolodex" aria-hidden="true">
+          <span class="stand"></span>
+          <span class="drum">
+            <span class="card-stack"></span>
+            @for (card of cards(); track card) {
+              <span class="index-card" [class.turning]="!$first"
+                    [style.--delay.ms]="($count - $index - 1) * 110">
+                <img [src]="card.project.projectImage" alt="" />
+                <span class="project-name" [class.long-name]="card.project.name.length > 16">
+                  {{ card.project.name }}
+                </span>
+              </span>
+            }
+          </span>
+          <span class="spindle" [style.--turn]="turns()"></span>
+          <span class="plinth">Projects</span>
+        </span>
+      </span>
+    </button>
+    <button id="resume" class="piece" aria-label="Resume" (click)="open('resume')">
+      <span class="layer">
+        <img src="assets/desk/resume0.webp" alt="" />
+        <span class="snap-stud" aria-hidden="true"></span>
+        <canvas class="snap" width="374" height="272" aria-hidden="true"></canvas>
+      </span>
+      <span class="layer later">
+        <span class="tablet" aria-hidden="true">
+          <span class="screen">
+            <span class="lock-screen">
+              Resume
+              <span class="sensor">
+                @for (pass of ['print', 'scan']; track pass) {
+                  <svg viewBox="0 0 64 64" [class]="pass" fill="none" stroke="currentColor"
+                       stroke-width="3" stroke-linecap="round">
+                    <path d="M9 18 C19 1 46 1 55 18" />
+                    <path d="M5 36 C4 7 44 0 56 26" />
+                    <path d="M11 44 C10 33 12 19 26 17 C43 13 54 27 49 46" />
+                    <path d="M17 49 C22 41 12 25 29 23 C43 21 45 34 42 49" />
+                    <path d="M22 55 C33 44 18 30 31 29 C41 29 37 51 34 59" />
+                    <path d="M28 59 C32 52 32 45 31 36" />
+                    <path d="M40 57 C45 52 45 43 45 39" />
+                    <path d="M50 51 C55 45 56 36 55 31" />
+                  </svg>
+                }
+              </span>
+              <span class="unlocked">Unlocked</span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </button>
+    <button id="contact" class="piece" aria-label="Contact" (click)="open('contact')">
+      <span class="layer">
+        <img src="assets/desk/contact0.webp" alt="" />
+        <span class="handset"></span>
+      </span>
+      <span class="layer later">
+        <img src="assets/desk/contact1.webp" alt="" />
+        <span class="face"><i></i><i></i></span>
+      </span>
+    </button>
+    <button
+      class="piece switch"
+      [class.pressing]="pressing()"
+      [disabled]="!ready() || busy()"
+      [attr.aria-label]="future() ? 'Retro mode · 1990' : 'AI mode · 2050'"
+      (click)="toggle()"
+    >
+      <span class="layer">
+        <img src="assets/desk/switch0.webp" alt="" />
+        <span class="trigger"><span></span></span>
+      </span>
+      <span class="layer later">
+        <img src="assets/desk/switch1.webp" alt="" />
+        <span class="trigger"><span></span></span>
+      </span>
+      @if (busy()) {
+        <span class="year">{{ year() }}</span>
+      }</button
+    ><span class="sr" aria-live="polite">{{ busy() ? '' : year() }}</span>
+  </div>
+  <dialog
+    #panel
+    [style.--scale]="panelScale()"
+    [class]="section() || ''"
+    [attr.aria-label]="section()"
+    (cancel)="$event.preventDefault(); close()"
+    (click)="$event.target === panel ? close() : null"
+  >
+    <div class="shell">
+      <button class="close" aria-label="Close" (click)="close()">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            d="M4 4L16 16M4 16L16 4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      @switch (section()) {
+        @case ('resume') {
+          <app-resume [future]="future()" />
+        }
+        @case ('projects') {
+          <app-projects [future]="future()" />
+        }
+        @case ('contact') {
+          <app-contact [future]="future()" />
+        }
+        @case ('cv') {
+          <div class="clip"></div>
+          <div class="pages" [style.--zoom]="zoom() + '%'" tabindex="0" aria-label="CV preview">
+            @for (i of [1, 2]; track i) {
+              <img [src]="'assets/desk/cv' + i + '.webp'" [alt]="'CV page ' + i" />
+            }
+          </div>
+          <div class="scanner"></div>
+          <footer>
+            <div class="zoom">
+              <button aria-label="Zoom out" [disabled]="zoom() <= 100" (click)="zoom.set(zoom() - 25)">
+                −</button
+              ><button aria-label="Fit page width" (click)="zoom.set(100)">{{ zoom() }}%</button
+              ><button aria-label="Zoom in" [disabled]="zoom() >= 300" (click)="zoom.set(zoom() + 25)">
+                +
+              </button>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1K-E076hzZ7Sz_RVDBWqlLTcN3lOjv_iA/view"
+              target="_blank"
+              rel="noopener"
+              >View online ↗</a
+            >
+            <a
+              class="stamp"
+              download="Abdulrahim Sakr CV.pdf"
+              href="assets/Abdulrahim CV/Abdulrahim Sakr cv.pdf"
+            >
+              @if (future()) {
+                <svg
+                  viewBox="0 0 32 32"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-width="1.7"
+                >
+                  <path
+                    d="M4 14C4 0 28 0 28 14L30 21M2 20L3 17M5 26Q8 21 8 14C8 4 24 4 24 14Q24 21 27 26M9 29Q12 23 12 14C12 9 20 9 20 14Q20 22 23 28M16 14Q16 25 16 29M13 30L14 26M18 25L19 30"
+                  />
+                </svg>
+              }
+              Download
+            </a>
+          </footer>
+        }
+      }
+    </div>
+  </dialog>
 </main>

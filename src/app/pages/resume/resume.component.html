@@ -1,141 +1,72 @@
-<main class="min-h-screen pt-24 pb-12 font-main text-white" id="resume">
-  <div class="container mx-auto px-6 max-w-7xl">
-    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20">
-      
-      <!-- Options Sidebar -->
-      <aside class="flex flex-col gap-8 w-full lg:w-[350px] shrink-0">
-        <div class="flex flex-col gap-4">
-          <h2 class="text-4xl lg:text-5xl font-bold tracking-tight">Why hire me?</h2>
-          <p class="text-gray-400 leading-relaxed text-sm lg:text-base">
-            With expertise in modern frameworks, I build user-friendly, high-performance web applications.
-          </p>
-        </div>
-        
-        <div class="flex flex-col gap-4 w-full">
-          @for(option of ['experience', 'education', 'certification', 'skills', 'aboutMe']; track option) {
-            <button 
-              (click)="selectOption(option)" 
-              class="px-6 py-4 rounded-xl font-bold text-center lg:text-left transition-all duration-300 w-full capitalize"
-              [class]="selectedOption === option ? 'bg-theme-green text-theme-black shadow-[0_0_15px_rgba(0,255,153,0.3)] border border-theme-green' : 'bg-theme-black2 text-white hover:text-theme-green hover:border-theme-green border border-transparent'">
-              {{ option === 'aboutMe' ? 'About me' : option }}
-            </button>
-          }
-        </div>
-      </aside>
-
-      <!-- Content Area -->
-      <section class="w-full flex-grow relative pb-10 border-t lg:border-t-0 lg:border-l border-gray-800 pt-8 lg:pt-0 lg:pl-12">
-      
-        <!-- Experience View -->
-        @if(selectedOption === 'experience'){
-          <div class="animate-appear">
-            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My experience</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start">
-              @for(exp of experience; track exp.title) {
-                <div class="flex flex-col gap-2 p-6 rounded-xl bg-theme-black2 border border-gray-800 hover:border-theme-green/50 transition-colors shadow-lg">
-                  <span class="text-theme-green text-sm font-semibold tracking-wide">{{ exp.date }}</span>
-                  <h4 class="text-xl font-bold text-white">{{ exp.title }}</h4>
-                  <div class="flex justify-between items-end mt-2">
-                    <span class="text-sm text-gray-400 font-medium">{{ exp.company }}</span>
-                    @if(exp.certificate){
-                      <a [href]="exp.certificate" target="_blank" class="flex items-center gap-1 text-gray-400 hover:text-theme-green transition-colors text-sm font-semibold group">
-                        <span class="w-1.5 h-1.5 rounded-full bg-theme-green group-hover:shadow-[0_0_8px_#00ff99]"></span>
-                        <span class="border-b border-gray-600 group-hover:border-theme-green">certificate</span>
-                      </a>
-                    }
-                  </div>
-                </div>
-              }
-            </div>
-          </div>
-        }
-
-        <!-- Education View -->
-        @if(selectedOption === 'education'){
-          <div class="animate-appear">
-            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My education</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start">
-              @for(edu of education; track edu.degree) {
-                <div class="flex flex-col gap-2 p-6 rounded-xl bg-theme-black2 border border-gray-800 hover:border-theme-green/50 transition-colors shadow-lg">
-                  <span class="text-theme-green text-sm font-semibold tracking-wide">{{ edu.date }}</span>
-                  <h4 class="text-xl font-bold text-white">{{ edu.degree }}</h4>
-                  <span class="text-sm text-gray-400 font-medium mt-1 leading-relaxed">{{ edu.school }}</span>
-                  
-                  @if(edu.certificates?.length){
-                    <div class="flex flex-wrap items-center gap-4 mt-4">
-                      @for(cert of edu.certificates; track cert.name; let isLast = $last) {
-                        <div class="flex items-center gap-4">
-                          <a [href]="cert.url" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-theme-green transition-colors text-sm font-semibold group">
-                            <span class="w-1.5 h-1.5 rounded-full bg-theme-green group-hover:shadow-[0_0_8px_#00ff99]"></span>
-                            <span class="border-b border-gray-600 group-hover:border-theme-green">{{ cert.name }}</span>
-                          </a>
-                          @if(!isLast){ <span class="text-gray-600 font-bold">-</span> }
-                        </div>
-                      }
-                    </div>
+<div class="spread" [class.console]="future">
+  <aside>
+    <small>{{ future ? 'Profile / Abdulrahim Sakr' : 'Resume' }}</small>
+    <h2 class="title">{{ future ? 'Career archive' : 'Abdulrahim Sakr' }}</h2>
+    <div class="tabs">
+      @for (tab of tabs; track tab) {
+        <button
+          [style.--tone]="(future ? glass : tones)[$index]"
+          [class.on]="active === $index"
+          [attr.aria-pressed]="active === $index"
+          (click)="active = $index"
+        >
+          <span>0{{ $index + 1 }}</span
+          >{{ tab }}
+        </button>
+      }
+    </div>
+  </aside>
+  @for (page of [active]; track page) {
+    <article tabindex="0">
+      <div class="sheet">
+        <small>0{{ page + 1 }} / 05</small>
+        <h2>{{ tabs[page] }}</h2>
+        <div class="records">
+          @switch (page) {
+            @case (0) {
+              @for (x of experience; track $index) {
+                <div class="entry">
+                  <small>{{ x.date }}</small><b>{{ x.title }}</b
+                  >{{ x.company }}
+                  @if (x.certificate) {
+                    <br /><a [href]="x.certificate" target="_blank" rel="noopener">Certificate ↗</a>
                   }
                 </div>
               }
-            </div>
-          </div>
-        }
-
-        <!-- Certifications View -->
-        @if(selectedOption === 'certification'){
-          <div class="animate-appear">
-            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My certifications</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start">
-              @for(cert of certifications; track cert.title) {
-                <div class="flex flex-col gap-2 p-6 rounded-xl bg-theme-black2 border border-gray-800 hover:border-theme-green/50 transition-colors shadow-lg">
-                  <span class="text-theme-green text-sm font-semibold tracking-wide">{{ cert.year }}</span>
-                  <h4 class="text-xl font-bold text-white leading-tight">{{ cert.title }}</h4>
-                  <div class="flex justify-between items-end mt-4">
-                    <span class="text-sm text-gray-400 font-medium">{{ cert.org }}</span>
-                    <a [href]="cert.certificate" target="_blank" class="flex items-center gap-1 text-gray-400 hover:text-theme-green transition-colors text-sm font-semibold group">
-                      <span class="w-1.5 h-1.5 rounded-full bg-theme-green group-hover:shadow-[0_0_8px_#00ff99]"></span>
-                      <span class="border-b border-gray-600 group-hover:border-theme-green">certificate</span>
-                    </a>
-                  </div>
+            }
+            @case (1) {
+              @for (x of education; track $index) {
+                <div class="entry">
+                  <small>{{ x.date }}</small><b>{{ x.degree }}</b
+                  >{{ x.school }}<br />
+                  @for (c of x.certificates; track $index) {
+                    <a [href]="c.url" target="_blank" rel="noopener">{{ c.name }} ↗</a>
+                  }
                 </div>
               }
-            </div>
-          </div>
-        }
-
-        <!-- Skills View -->
-        @if(selectedOption === 'skills'){
-          <div class="animate-appear">
-            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">My skills</h3>
-            <div class="flex flex-wrap gap-4 w-full lg:max-h-[600px] overflow-y-auto custom-scrollbar pr-2 content-start justify-center lg:justify-start">
-              @for(skill of skills; track skill.name) {
-                <div class="flex justify-center items-center w-24 h-24 rounded-2xl bg-theme-black2 border border-gray-800 hover:border-theme-green hover:-translate-y-1 transition-all duration-300 shadow-lg text-4xl text-gray-300 hover:text-theme-green group"
-                     [matTooltip]="skill.name" matTooltipPosition="above">
-                  <ng-icon [name]="skill.icon" class="group-hover:drop-shadow-[0_0_10px_rgba(0,255,153,0.5)]"></ng-icon>
+            }
+            @case (2) {
+              @for (x of certificates; track $index) {
+                <div class="entry">
+                  <small>{{ x.year }}</small><b>{{ x.title }}</b
+                  >{{ x.org }}<br /><a [href]="x.certificate" target="_blank" rel="noopener">Certificate ↗</a>
                 </div>
               }
-            </div>
-          </div>
-        }
-
-        <!-- About Me View -->
-        @if(selectedOption === 'aboutMe'){
-          <div class="animate-appear w-full max-w-3xl">
-            <h3 class="text-3xl font-bold mb-8 capitalize text-theme-green drop-shadow">About me</h3>
-            <p class="text-gray-300 leading-relaxed mb-10 text-lg shadow-sm">
-              {{ aboutMe.description }}
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
-              @for(info of aboutMe.info; track info.name) {
-                <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2 border-b border-gray-800 pb-3">
-                  <span class="text-gray-400 font-medium">{{ info.name }}</span>
-                  <span class="text-white font-bold tracking-wide" [class.text-sm]="info.name === 'Email'" [class.break-all]="info.name === 'Email'">{{ info.value }}</span>
-                </div>
+            }
+            @case (3) {
+              @for (x of skills; track $index) {
+                <span class="tag">{{ x.name }}</span>
               }
-            </div>
-          </div>
-        }
-
-      </section>
-    </div>
-  </div>
-</main>
+            }
+            @case (4) {
+              <p>{{ about.description }}</p>
+              @for (x of about.info; track x.name) {
+                <div class="entry">{{ x.name }} · {{ x.value }}</div>
+              }
+            }
+          }
+        </div>
+      </div>
+    </article>
+  }
+</div>
