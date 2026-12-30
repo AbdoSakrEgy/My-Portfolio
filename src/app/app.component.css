@@ -40,6 +40,11 @@ main.ai::after {
   .desk {
     mask-image: linear-gradient(transparent, black 2.7%, black 97.3%, transparent);
   }
+  /* Keep the portrait baked into the upper edge strip behind the wall. */
+  .ai .desk.intro {
+    mask-image: linear-gradient(transparent, black 2.7%, black 97.3%, transparent),
+      radial-gradient(ellipse 7% 5% at 61% 2%, black 70%, transparent);
+  }
   main::before {
     background-image: url(/assets/desk/room0-top.webp), url(/assets/desk/room0-bottom.webp);
   }
@@ -162,6 +167,7 @@ main.ai::after {
   height: 60.0425%;
   --at: 0.07s;
 }
+.projection-backdrop,
 .monitor {
   left: 28.5885%;
   top: 0.7439%;
@@ -281,10 +287,10 @@ main.ai::after {
   translate: -115%;
   transition: translate 0.52s;
 }
-#cv:hover:before {
+#cv:is(:hover:not(:where(.intro *)), .preview):before {
   translate: 115%;
 }
-#cv:hover {
+#cv:is(:hover:not(:where(.intro *)), .preview) {
   background: #86ffbf22;
 }
 .tube,
@@ -296,7 +302,7 @@ main.ai::after {
   background-size: 100% 100%;
   transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.3, 1);
 }
-.tube {
+.tube, .crt-start {
   width: 100%;
   height: 100%;
   clip-path: polygon(
@@ -580,29 +586,27 @@ main.ai::after {
   font: bold 1.5cqw monospace;
   color: #ffde96;
 }
-@media (hover: hover) {
-  #contact:hover .handset {
-    transform: translateY(-4.2%) rotate(-2deg);
-    transition: transform 0.42s cubic-bezier(0.22, 1.46, 0.4, 1);
-  }
-  #projects:hover .disk:after {
-    opacity: 1;
-    transition-delay: 0s;
-  }
-  #projects:hover .back:before {
-    transform: translateY(-4.5%);
-  }
-  #projects:hover .front:before {
-    transform: translateY(-3.4%);
-    transition-delay: 0.04s;
-  }
+#contact:is(:hover:not(:where(.intro *)), .preview) .handset {
+  transform: translateY(-4.2%) rotate(-2deg);
+  transition: transform 0.42s cubic-bezier(0.22, 1.46, 0.4, 1);
+}
+#projects:is(:hover:not(:where(.intro *)), .preview) .disk:after {
+  opacity: 1;
+  transition-delay: 0s;
+}
+#projects:is(:hover:not(:where(.intro *)), .preview) .back:before {
+  transform: translateY(-4.5%);
+}
+#projects:is(:hover:not(:where(.intro *)), .preview) .front:before {
+  transform: translateY(-3.4%);
+  transition-delay: 0.04s;
+}
 
-  .switch:hover .trigger span {
-    filter: brightness(1.27);
-  }
-  .ai .switch:hover:not(:active):not(.pressing) .trigger span {
-    translate: -24% 0;
-  }
+.switch:is(:hover:not(:where(.intro *)), .preview) .trigger span {
+  filter: brightness(1.27);
+}
+.ai .switch:is(:hover:not(:where(.intro *)), .preview):not(:active):not(.pressing) .trigger span {
+  translate: -24% 0;
 }
 @media (max-aspect-ratio: 1/1) {
   main {
@@ -933,28 +937,162 @@ main:not(.ai) .switch.pressing .trigger span {
   translate: 0 18%;
   transition: opacity .15s, translate .15s;
 }
-.ai #resume:hover .lock-screen {
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) .lock-screen {
   padding-top: 0;
   transition-delay: .42s;
 }
-.ai #resume:hover .scan {
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) .scan {
   clip-path: inset(0);
   transition: clip-path .4s linear;
 }
-.ai #resume:hover .sensor path {
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) .sensor path {
   transition: d .42s cubic-bezier(.3,0,.2,1) .43s;
 }
 /* Match the cubic segments of each fingerprint ridge to its open lock contour. */
-.ai #resume:hover path:nth-child(1) { d: path("M20 17 C20 1 45 1 45 17"); }
-.ai #resume:hover path:nth-child(2) { d: path("M20 28 C20 24 20 21 20 17"); }
-.ai #resume:hover path:nth-child(3) { d: path("M12 43 C12 28 12 28 19 28 C28 28 40 28 46 28"); }
-.ai #resume:hover path:nth-child(4) { d: path("M12 43 C12 57 12 57 19 57 C30 57 40 57 46 57"); }
-.ai #resume:hover path:nth-child(5) { d: path("M32 44 C25 44 25 35 32 35 C39 35 39 44 32 44"); }
-.ai #resume:hover path:nth-child(6) { d: path("M32 49 C32 47 32 46 32 44"); }
-.ai #resume:hover path:nth-child(7) { d: path("M46 57 C53 57 53 57 53 43"); }
-.ai #resume:hover path:nth-child(8) { d: path("M53 43 C53 28 53 28 46 28"); }
-.ai #resume:hover .unlocked {
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(1) { d: path("M20 17 C20 1 45 1 45 17"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(2) { d: path("M20 28 C20 24 20 21 20 17"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(3) { d: path("M12 43 C12 28 12 28 19 28 C28 28 40 28 46 28"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(4) { d: path("M12 43 C12 57 12 57 19 57 C30 57 40 57 46 57"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(5) { d: path("M32 44 C25 44 25 35 32 35 C39 35 39 44 32 44"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(6) { d: path("M32 49 C32 47 32 46 32 44"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(7) { d: path("M46 57 C53 57 53 57 53 43"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) path:nth-child(8) { d: path("M53 43 C53 28 53 28 46 28"); }
+.ai #resume:is(:hover:not(:where(.intro *)), .preview) .unlocked {
   opacity: 1;
   translate: 0;
   transition-delay: .8s;
 }
+
+/* Keep the surrounding room strips and desk under a single light. */
+.startup-shade, .crt-start, .crt-start i, .power-led, .projector-start {
+  position: absolute;
+  pointer-events: none;
+}
+.startup-shade {
+  inset: 0;
+  z-index: 4;
+  background: #000;
+}
+.crt-start {
+  inset: 0;
+  z-index: 1;
+}
+.crt-start i {
+  background: #06110c;
+}
+.crt-start .portrait {
+  inset: 12% 16% 24% 46%;
+  clip-path: polygon(38% 0,100% 0,100% 100%,0 100%,0 64%,28% 61%,34% 51%);
+}
+.glyph-cover, .hologram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.keys .wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(100deg, transparent 40%, black 54%, transparent 68%);
+  mask-size: 360% 100%;
+  filter: brightness(1.45);
+}
+.crt-start .glass {
+  inset: 0;
+  background: radial-gradient(ellipse at 22% 28%, #15211d, #020806 52%);
+}
+.crt-start .crt-line {
+  position: absolute;
+  left: 13%;
+  top: 44%;
+  width: 68%;
+  height: 6%;
+  fill: none;
+  stroke: #caffda;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px #65ff9a);
+  opacity: 0;
+}
+.crt-line path {
+  transform-origin: center;
+  animation: signal-jitter .14s ease-in-out infinite alternate;
+}
+@keyframes signal-jitter {
+  from { transform: scaleY(.92); }
+  to { transform: scaleY(-.62); }
+}
+.power-led {
+  inset: 84.9% 80.8% 12.8% 15.55%;
+  background: radial-gradient(ellipse, #582516 45%, transparent 74%);
+}
+.projection-backdrop {
+  z-index: 1;
+  mask-image:
+    linear-gradient(90deg, transparent, black 1.2% 98.8%, transparent),
+    linear-gradient(black 86%, transparent 90%),
+    radial-gradient(ellipse 16% 26% at 71% 17%, black 82%, transparent),
+    linear-gradient(transparent 16%, black 17.3%);
+  mask-composite: intersect, intersect, add;
+  position: absolute;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .projection-backdrop { display: none; }
+}
+.intro .hologram {
+  opacity: 0;
+  mask-image: linear-gradient(transparent 42%, black 50%);
+  mask-size: 100% 240%;
+}
+.projector-base {
+  position: absolute;
+  inset: 0;
+  background: url(/assets/desk/monitor1.webp) center / 100% 100%;
+  clip-path: polygon(36.2% 88.6%, 36.6% 87.9%, 37.9% 87.1%, 40% 86.5%,
+    44% 85.95%, 49.5% 85.75%, 55% 85.95%, 59% 86.5%, 61.1% 87.1%,
+    62.4% 87.9%, 62.7% 88.6%, 62.7% 93%, 60% 94.5%, 55% 95.7%,
+    49.5% 96%, 44% 95.7%, 39% 94.5%, 36.2% 93%);
+}
+/* The lit lens is part of the source photo. Keep only its steel rim until ignition. */
+.projector-base::before {
+  content: '';
+  position: absolute;
+  inset: 85.6% 40.55% 10.18% 39.55%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #0b202b 12%, #173643 46%, #071820 49% 59%,
+    #476371 61%, #182f3a 64% 76%, #091419 80%);
+  box-shadow: 0 0 0 1px #243b46;
+}
+.projector-start {
+  inset: 80% 32% 5% 31%;
+  opacity: 0;
+  background: radial-gradient(ellipse, white 2%, #99fbff 9%, #00dbff77 25%, transparent 68%);
+}
+main:has(.desk:not(.loaded))::after,
+.desk:not(.loaded) :is(.room,.empty) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .startup-shade, .crt-start, .power-led { display: none; }
+}
+
+/* Release all five controls together in the final half second. */
+.intro #contact .handset,
+.intro #projects .disk:before,
+.intro #cv:before {
+  transition-duration: .4s;
+}
+.intro #contact.preview .handset { transition-duration: .3s; }
+.intro #projects .disk:before { transition-delay: 0s; }
+.intro #projects.preview .front:before { transition-delay: .04s; }
+.intro .trigger span { transition-duration: .3s; }
+.ai .intro #contact .face i { transition: transform .32s ease-in-out; }
+.ai .intro #contact.preview .face i { transform: translateX(80%); }
+.ai .desk.intro #resume :is(.scan, .sensor path, .lock-screen, .unlocked) {
+  transition-duration: .2s;
+  transition-delay: 0s;
+}
+.ai .desk.intro #resume.preview :is(.sensor path, .lock-screen) { transition-delay: .2s; }
+.ai .desk.intro #resume.preview .unlocked { transition-delay: .4s; }
+.ai .desk.intro #resume:not(.preview) .scan { transition-delay: .2s; }

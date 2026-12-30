@@ -56,6 +56,7 @@ export class AppComponent implements OnDestroy {
   readonly busy = signal(false);
   readonly section = signal<Section | null>(null);
   readonly ready = signal(false);
+  readonly starting = signal(true);
   readonly year = signal(1990);
   private frame = 0;
   private destroyClasp?: () => void;
@@ -68,6 +69,14 @@ export class AppComponent implements OnDestroy {
   constructor(private zone: NgZone) {
     afterNextRender(() =>
       this.zone.run(() => {
+        try {
+          if (sessionStorage.getItem('desk-era') === '2050') {
+            this.future.set(true);
+            this.year.set(2050);
+          }
+        } catch {
+          // The desk still works when browser storage is unavailable.
+        }
         this.sizeDialogs();
         this.sync();
         const layers = Array.from(this.desk.nativeElement.querySelectorAll('img'));
@@ -75,10 +84,210 @@ export class AppComponent implements OnDestroy {
           this.drawTube();
           this.zone.runOutsideAngular(() => this.prepareClasp());
           this.ready.set(true);
+          // Let the decoded desk paint under the blackout before starting the clock.
+          this.zone.runOutsideAngular(() => {
+            requestAnimationFrame(() => requestAnimationFrame(() => this.startIntro()));
+          });
         });
       }),
     );
   }
+  private previewFrame = 0;
+  private previewClasp?: (target: number) => void;
+  private intro: Animation[] = [];
+
+  @HostListener('window:pointerdown')
+  @HostListener('window:keydown')
+  @HostListener('window:wheel')
+  skipIntro() {
+    if (!this.starting()) return;
+    this.endPreview();
+    this.starting.set(false);
+    for (const animation of this.intro) animation.cancel();
+    this.intro = [];
+  }
+
+  private startIntro() {
+    if (!this.starting() || this.reduced() || this.section()) {
+      this.zone.run(() => this.skipIntro());
+      return;
+    }
+    const main = this.desk.nativeElement.parentElement!;
+    const cue = (selector: string, at: number, duration: number, frames: Keyframe[], easing = 'ease-in-out') => {
+      const animation = main.querySelector(selector)!.animate(frames, {
+        delay: at, duration, fill: 'both', easing,
+      });
+      this.intro.push(animation);
+      return animation;
+    };
+    const uncover = (selector: string, at: number, duration: number) =>
+      cue(selector, at, duration, [{opacity: 1}, {opacity: 0}]);
+
+    // One clock for the blackout, the faint pulse, the room and the control preview.
+    const roomStart = 2500;
+    const screenStart = roomStart + 800;
+    const typingStart = screenStart + (this.future() ? 1300 : 900);
+    const type = this.prepareTyping();
+    const previewStart = typingStart + 2700;
+    const duration = previewStart + 1500;
+    const pulses = [250, 1200].flatMap(start => [
+      {offset: start / duration, opacity: 1, easing: 'ease-in-out'},
+      {offset: (start + 350) / duration, opacity: .84, easing: 'ease-in-out'},
+      {offset: (start + 700) / duration, opacity: 1},
+    ]);
+    const clock = cue('.startup-shade', 0, duration, [
+      {offset: 0, opacity: 1},
+      ...pulses,
+      {offset: roomStart / duration, opacity: 1, easing: 'ease-in-out'},
+      {offset: (roomStart + 1800) / duration, opacity: 0},
+      {offset: 1, opacity: 0},
+    ], 'linear');
+    if (this.future()) {
+      cue('.wave', roomStart + 350, 1350, [{maskPosition: '100% 0'}, {maskPosition: '0 0'}]);
+      this.drawProjectionBackdrop();
+      uncover('.projection-backdrop', screenStart + 1350, 220);
+      cue('.projector-start', screenStart - 180, 1650, [
+        {opacity: 0}, {opacity: 1, offset: .28}, {opacity: 0},
+      ]);
+      uncover('.projector-base', screenStart + 180, 280);
+      cue('.hologram', screenStart + 150, 1280, [
+        {maskPosition: '0 0%', opacity: 0},
+        {maskPosition: '0 26%', opacity: .95, offset: .21},
+        {maskPosition: '0 100%', opacity: 1},
+      ]);
+    } else {
+      uncover('.power-led', roomStart + 600, 300);
+      cue('.crt-line', screenStart, 700, [
+        {opacity: 0, transform: 'scaleX(.1)'}, {opacity: 1, transform: 'scaleX(1)'}, {opacity: 0},
+      ]);
+      uncover('.glass', screenStart + 700, 420);
+      uncover('.portrait', screenStart + 500, 1450);
+    }
+
+    // Sort on screen, since mobile rearranges the desk.
+    const controls = Array.from(this.desk.nativeElement.querySelectorAll<HTMLElement>(
+      '#resume, #projects, #cv, #contact, .switch'
+    ));
+    const center = (control: HTMLElement) => {
+      const rect = control.getBoundingClientRect();
+      return rect.left + rect.width / 2;
+    };
+    let next = 0;
+    const preview = () => {
+      const time = Number(clock.currentTime);
+      type(time - typingStart);
+      if (time >= previewStart + 1000) {
+        this.endPreview();
+        return;
+      }
+      if (time >= previewStart && next === 0) controls.sort((a, b) => center(a) - center(b));
+      while (next < controls.length && time >= previewStart + 100 * next) {
+        const control = controls[next++];
+        control.classList.add('preview');
+        if (control.id === 'projects' && this.future()) this.zone.run(() => this.spinIndex());
+        if (control.id === 'resume' && !this.future()) this.previewClasp?.(1);
+      }
+      this.previewFrame = requestAnimationFrame(preview);
+    };
+    this.previewFrame = requestAnimationFrame(preview);
+    clock.onfinish = () => this.zone.run(() => this.skipIntro());
+  }
+
+  // The room artwork has a transparent cutout around the entire projector.
+  // Continue the window, wall and desk underneath it until the display forms.
+  private drawProjectionBackdrop() {
+    const desk = this.desk.nativeElement;
+    const room = desk.querySelector<HTMLImageElement>('.room.later')!;
+    const canvas = desk.querySelector<HTMLCanvasElement>('.projection-backdrop')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || !room.naturalWidth) return;
+    ctx.translate(-478, -7);
+    ctx.drawImage(room, 1238, 115, 35, 329, 478, 7, 760, 437);
+    ctx.drawImage(room, 1238, 444, 35, 59, 478, 444, 760, 59);
+    ctx.drawImage(room, 1080, 503, 53, 123, 478, 503, 760, 123);
+    // Match the mullions above the screen and carry the city down to the sill.
+    ctx.drawImage(room, 486, 108, 364, 4, 486, 115, 364, 195);
+    const haze = ctx.createLinearGradient(0, 120, 0, 310);
+    haze.addColorStop(0, 'rgba(7,32,52,0)');
+    haze.addColorStop(.65, '#0b293f');
+    haze.addColorStop(1, '#041523');
+    ctx.fillStyle = haze;
+    ctx.fillRect(486, 120, 364, 190);
+    for (const [x, y, width] of [
+      [490, 204, 46], [533, 120, 27], [560, 193, 37], [600, 153, 43],
+      [647, 180, 30], [678, 120, 34], [718, 120, 36], [764, 197, 41],
+    ]) {
+      ctx.fillStyle = '#061b2bb3';
+      ctx.fillRect(x, y, width, 310 - y);
+      for (let row = y + 5; row < 300; row += 9) {
+        for (let col = x + 4; col < x + width - 3; col += 6) {
+          const seed = Math.sin(row * col);
+          if (seed < .46) continue;
+          ctx.fillStyle = seed > .95 ? '#ffc5838c' : '#74b5c64f';
+          ctx.fillRect(col, row, 2, 3);
+        }
+      }
+    }
+    for (const x of [496, 580, 758, 791, 823]) {
+      ctx.drawImage(room, x, 108, 16, 6, x, 115, 16, 195);
+    }
+    ctx.drawImage(room, 479, 301, 6, 143, 478, 301, 372, 143);
+  }
+
+  // The lettering is baked into each monitor. Cover it with nearby screen
+  // texture, then reveal the actual glyphs at their original pixel boundaries.
+  private prepareTyping() {
+    const desk = this.desk.nativeElement;
+    const future = this.future();
+    const source = desk.querySelector<HTMLImageElement | HTMLCanvasElement>(
+      future ? '.monitor .later img' : '.tube'
+    )!;
+    const canvas = desk.querySelector<HTMLCanvasElement>(future ? '.later .glyph-cover' : '.retro-typing')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || (source instanceof HTMLImageElement && !source.naturalWidth)) return () => {};
+    // Each row has its top, bottom and successive letter edges, including spaces.
+    const rows = future ? [
+      [184, 241, 50, 98, 134, 170, 206, 220, 245, 277, 315, 331, 393],
+      [242, 299, 50, 92, 125, 162, 190, 234],
+      [303, 340, 54, 74, 90, 96, 104, 109, 127, 137, 152, 167, 184, 189, 209, 225, 239, 254, 260, 277, 294, 310, 326],
+    ] : [
+      [178, 230, 115, 154, 183, 212, 243, 269, 301, 332, 368, 393, 430],
+      [231, 291, 115, 153, 185, 219, 253, 287],
+      [301, 336, 118, 136, 148, 158, 170, 178, 193, 205, 219, 232, 246, 255, 271, 285, 299, 313, 325, 339, 353, 367, 385],
+    ];
+    const steps: number[][] = [];
+    for (const [top, bottom, ...edges] of rows) {
+      const left = edges[0];
+      const width = edges[edges.length - 1] - left;
+      const height = bottom - top;
+      ctx.drawImage(source, left, top - 2, width, 2, left, top, width, height);
+      ctx.save();
+      for (let y = top; y < bottom; y++) {
+        ctx.globalAlpha = (y - top) / height;
+        ctx.drawImage(source, left, bottom, width, 1, left, y, width, 1);
+      }
+      ctx.restore();
+      edges.slice(1).forEach((right, i) => steps.push([edges[i], top, right - edges[i], height]));
+    }
+    let shown = 0;
+    return (elapsed: number) => {
+      while (shown < steps.length && elapsed >= shown * 75) {
+        const [x, y, width, height] = steps[shown++];
+        ctx.clearRect(x, y, width, height);
+      }
+    };
+  }
+
+  private endPreview() {
+    if (!this.previewFrame) return;
+    cancelAnimationFrame(this.previewFrame);
+    this.previewFrame = 0;
+    this.desk.nativeElement.querySelectorAll('.preview').forEach(control => {
+      control.classList.remove('preview');
+      if (control.id === 'resume' && !this.future()) this.previewClasp?.(0);
+    });
+  }
+
   private prepareClasp() {
     const book = this.desk.nativeElement.querySelector<HTMLButtonElement>('#resume')!;
     const layer = book.querySelector<HTMLElement>('.layer')!;
@@ -125,7 +334,7 @@ export class AppComponent implements OnDestroy {
       if (this.reduced() || position === target) return;
       const initial = position;
       const start = performance.now();
-      const duration = 275 * Math.abs(target - initial);
+      const duration = (this.starting() ? 440 : 275) * Math.abs(target - initial);
       const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / duration);
         position = initial + (target - initial) * (0.5 - 0.5 * Math.cos(Math.PI * progress));
@@ -134,13 +343,15 @@ export class AppComponent implements OnDestroy {
       };
       animation = requestAnimationFrame(tick);
     };
+    this.previewClasp = move;
     const enter = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse' && !this.future()) move(1);
+      if (!this.starting() && event.pointerType === 'mouse' && !this.future()) move(1);
     };
-    const leave = () => move(0);
+    const leave = () => { if (!this.starting()) move(0); };
     book.addEventListener('pointerenter', enter);
     book.addEventListener('pointerleave', leave);
     this.destroyClasp = () => {
+      this.previewClasp = undefined;
       book.removeEventListener('pointerenter', enter);
       book.removeEventListener('pointerleave', leave);
       cancelAnimationFrame(animation);
@@ -191,14 +402,24 @@ export class AppComponent implements OnDestroy {
     ctx.putImageData(frame, 0, 0);
   }
   ngOnDestroy() {
+    this.skipIntro();
     this.destroyClasp?.();
     if (this.frame) cancelAnimationFrame(this.frame);
   }
+  private setEra(future: boolean) {
+    this.future.set(future);
+    try {
+      sessionStorage.setItem('desk-era', future ? '2050' : '1990');
+    } catch {
+      // Changing eras does not depend on browser storage.
+    }
+  }
+
   toggle() {
     if (this.busy() || this.pressing() || !this.ready()) return;
     const next = !this.future();
     if (this.reduced()) {
-      this.future.set(next);
+      this.setEra(next);
       this.year.set(next ? 2050 : 1990);
       return;
     }
@@ -213,7 +434,7 @@ export class AppComponent implements OnDestroy {
       if (this.pressing()) {
         this.pressing.set(false);
         this.busy.set(true);
-        this.future.set(next);
+        this.setEra(next);
       }
       const t = Math.min(1, (elapsed - 185) / 2000);
       this.year.set(Math.round(1990 + 60 * (next ? t : 1 - t)));
@@ -267,6 +488,7 @@ export class AppComponent implements OnDestroy {
     if (key === 'projects' || key === 'contact' || key === 'cv' || key === 'resume') {
       this.closing = false;
       if (key === 'cv') this.zoom.set(100);
+      this.skipIntro();
       this.section.set(key);
       this.opener = this.desk.nativeElement.querySelector<HTMLButtonElement>('#' + key)!;
       requestAnimationFrame(() => {

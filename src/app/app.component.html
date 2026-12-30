@@ -1,11 +1,16 @@
 <main [class.ai]="future()" (pointermove)="follow($event)">
+  @if (starting()) { <div class="startup-shade" aria-hidden="true"></div> }
   <h1 class="sr">Abdulrahim Sakr — Full Stack Developer</h1>
-  <div #desk class="desk" [class.travel]="busy()" [class.loaded]="ready()">
+  <div #desk class="desk" [class.intro]="starting()" [class.travel]="busy()" [class.loaded]="ready()">
     <img class="empty" src="assets/desk/empty.webp" alt="" />
     @for (i of eras; track i) {
       <img class="room" [class.later]="i" [src]="'assets/desk/room' + i + '.webp'" alt="" />
     }
+    @if (starting()) {
+      <canvas class="projection-backdrop" width="760" height="641" aria-hidden="true"></canvas>
+    }
     <div class="sky"></div>
+
     <div class="lamp piece">
       @for (i of eras; track i) {
         <img [class.later]="i" [src]="'assets/desk/lamp' + i + '.webp'" alt="" />
@@ -15,9 +20,27 @@
       <span class="layer">
         <img src="assets/desk/monitor0.webp" alt="" />
         <canvas class="tube" width="760" height="641" aria-hidden="true"></canvas>
+        @if (starting()) {
+          <span class="power-led" aria-hidden="true"></span>
+          <span class="crt-start" aria-hidden="true">
+            <i class="portrait"></i>
+            <canvas class="glyph-cover retro-typing" width="760" height="641"></canvas>
+            <i class="glass"></i>
+            <svg class="crt-line" viewBox="0 0 500 40" preserveAspectRatio="none">
+              <path d="M0 20 H155 L171 19 184 21 195 18 205 22 214 17 223 24 231 13 239 27 245 8 251 34 257 11 264 26 272 16 281 23 292 18 304 21 319 19 337 20 H500" />
+            </svg>
+          </span>
+        }
       </span>
       <span class="layer later">
-        <img src="assets/desk/monitor1.webp" alt="" />
+        <span class="hologram" aria-hidden="true">
+          <img src="assets/desk/monitor1.webp" alt="" />
+          @if (starting()) { <canvas class="glyph-cover" width="760" height="641"></canvas> }
+        </span>
+        @if (starting()) {
+          <span class="projector-base" aria-hidden="true"></span>
+          <span class="projector-start" aria-hidden="true"></span>
+        }
       </span>
       <button id="cv" aria-label="View CV" (click)="open('cv')"></button>
     </div>
@@ -25,8 +48,11 @@
       @for (i of eras; track i) {
         <img [class.later]="i" [src]="'assets/desk/keys' + i + '.webp'" alt="" />
       }
+      @if (starting() && future()) {
+        <span class="sweep"><img class="wave" src="assets/desk/keys1.webp" alt="" /></span>
+      }
     </div>
-    <button id="projects" class="piece" aria-label="Projects" (pointerenter)="spinIndex()" (click)="open('projects')">
+    <button id="projects" class="piece" aria-label="Projects" (pointerenter)="!starting() && spinIndex()" (click)="open('projects')">
       <span class="layer">
         <img src="assets/desk/projects0.webp" alt="" />
         <span class="disk back"></span><span class="disk front"></span>
