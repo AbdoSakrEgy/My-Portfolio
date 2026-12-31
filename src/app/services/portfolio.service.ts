@@ -477,7 +477,7 @@ export class PortfolioService {
         description:
           'An e-learning platform built on Moodle for managing courses, learners, and educational content.',
         tools: ['Moodle', 'MySQL', 'GenAI', 'Cloudflare'],
-        projectImage: '../../../assets/ProjectsImage/EAAC.png',
+        projectImage: '../../../assets/ProjectsImage/EAAC.jpeg',
         projectGithub: '',
         projectLink: 'https://eaac-learning.com/',
       },
