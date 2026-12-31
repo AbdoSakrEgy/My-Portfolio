@@ -1,4 +1,4 @@
-<div class="spread" [class.console]="future">
+<div class="spread" [class.console]="future" [class.book-moving]="motionPending">
   <aside>
     <small>{{ future ? 'Profile / Abdulrahim Sakr' : 'Resume' }}</small>
     <h2 class="title">{{ future ? 'Career archive' : 'Abdulrahim Sakr' }}</h2>
@@ -21,20 +21,34 @@
       <div class="sheet">
         <small>0{{ page + 1 }} / 05</small>
         <h2>{{ tabs[page] }}</h2>
-        <div class="records">
-          @switch (page) {
-            @case (0) {
-              @for (x of experience; track $index) {
-                <div class="entry">
-                  <small>{{ x.date }}</small><b>{{ x.title }}</b
-                  >{{ x.company }}
-                  @if (x.certificate) {
-                    <br /><a [href]="x.certificate" target="_blank" rel="noopener">Certificate ↗</a>
-                  }
-                </div>
+        <div class="records" [class.career-records]="tabs[page] === 'Career Journey'">
+          @switch (tabs[page]) {
+            @case ('Career Journey') {
+              @for (group of careerJourney; track group.name) {
+                <section class="resume-group">
+                  <h3>{{ group.name }}</h3>
+                  <div class="career-items">
+                    @for (entry of group.roles; track entry.title) {
+                      <div class="entry">
+                        <small>{{ entry.date }}</small>
+                        <b>{{ entry.title }}</b>
+                        @for (company of entry.companies; track company.url) {
+                          @if (!$first) { <span class="company-separator">&amp;</span> }
+                          <a class="company-link" [href]="company.url" target="_blank" rel="noopener">{{ company.name }}</a>
+                        }
+                      </div>
+                    }
+                    @for (project of group.projects; track project.title) {
+                      <div class="entry">
+                        <b><a [href]="project.url" target="_blank" rel="noopener">{{ project.title }}</a></b>
+                        <div>{{ project.description }}</div>
+                      </div>
+                    }
+                  </div>
+                </section>
               }
             }
-            @case (1) {
+            @case ('Education') {
               @for (x of education; track $index) {
                 <div class="entry">
                   <small>{{ x.date }}</small><b>{{ x.degree }}</b
@@ -45,22 +59,34 @@
                 </div>
               }
             }
-            @case (2) {
+            @case ('Certifications') {
               @for (x of certificates; track $index) {
                 <div class="entry">
                   <small>{{ x.year }}</small><b>{{ x.title }}</b
-                  >{{ x.org }}<br /><a [href]="x.certificate" target="_blank" rel="noopener">Certificate ↗</a>
+                  >{{ x.org }}
+                  @if (x.certificate) {
+                    <br /><a [href]="x.certificate" target="_blank" rel="noopener">Certificate ↗</a>
+                  }
                 </div>
               }
             }
-            @case (3) {
-              @for (x of skills; track $index) {
-                <span class="tag">{{ x.name }}</span>
+            @case ('Skills') {
+              @for (group of skills; track group.name) {
+                <section class="resume-group">
+                  <h3>{{ group.name }}</h3>
+                  <div class="skill-list">
+                    @for (skill of group.skills; track skill.name) {
+                      <span class="tag">
+                        {{ skill.name }}
+                      </span>
+                    }
+                  </div>
+                </section>
               }
             }
-            @case (4) {
+            @case ('About Me') {
               <p>{{ about.description }}</p>
-              @for (x of about.info; track x.name) {
+              @for (x of aboutInfo; track x.name) {
                 <div class="entry">{{ x.name }} · {{ x.value }}</div>
               }
             }

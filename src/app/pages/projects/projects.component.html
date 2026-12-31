@@ -13,25 +13,38 @@
     <div class="grid">
       @for (p of items; track $index) {
         <button class="file" (click)="select($index)">
-          <span><img [src]="p.projectImage" loading="lazy" alt="" /></span>{{ p.name }}
+          <span>
+            @if (p.projectImage) {
+              <img [src]="p.projectImage" loading="lazy" alt="" />
+            } @else {
+              <img [src]="future ? 'assets/desk/no-image-future.png' : 'assets/desk/no-image-retro.png'" loading="lazy" alt="" />
+            }
+          </span>{{ p.name }}
         </button>
       }
     </div>
   } @else {
     <div class="detail">
-      <div class="preview">
-        @if (previousImage && previousImage !== items[index].projectImage) {
-          <img [src]="previousImage" alt="" />
-        }
-        @for (image of [items[index].projectImage]; track image) {
-          <img class="current" [src]="image" [alt]="items[index].name" />
-        }
-      </div>
+      @if (items[index].projectImage || (future ? 'assets/desk/no-image-future.png' : 'assets/desk/no-image-retro.png'); as currentImage) {
+        <div class="preview">
+          @if (previousImage && previousImage !== currentImage) {
+            <img [src]="previousImage" alt="" />
+          }
+          @for (image of [currentImage]; track image) {
+            <img class="current" [src]="image" [alt]="items[index].name" />
+          }
+        </div>
+      }
       @for (p of [items[index]]; track p) {
         <div class="description">
           <small>Folder {{ index + 1 }}</small>
           <h2 tabindex="-1">{{ p.name }}</h2>
-          <p>{{ p.description }}</p>
+          @if (p.roles?.length) {
+            <p class="project-roles">{{ p.roles?.join(' · ') }}</p>
+          }
+          @if (p.description) {
+            <p>{{ p.description }}</p>
+          }
           @for (tool of p.tools; track $index) {
             <span class="tag">{{ tool }}</span>
           }

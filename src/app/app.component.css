@@ -294,8 +294,7 @@ main.ai::after {
   background: #86ffbf22;
 }
 .tube,
-.handset,
-.disk {
+.handset {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -383,34 +382,31 @@ main.ai::after {
     0 100%
   );
 }
+.slot {
+  position: absolute;
+  width: 37%;
+  height: 17%;
+  overflow: hidden;
+  container-type: inline-size;
+  transform: rotate(-4deg);
+}
+.back { left: 30.7%; top: 23%; }
+.front { z-index: 1; left: 40.4%; top: 31.5%; transform: rotate(-5deg); }
 .disk {
-  isolation: isolate;
-}
-.disk:before {
-  content: '';
   position: absolute;
-  inset: 0;
-  background: url(/assets/desk/projects0.webp) center/100% 100%;
-  clip-path: inherit;
-  transition: transform 0.4s ease;
-}
-.disk:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(95deg, #c17c48, #eabc86 48%, #d99357);
-  opacity: 0;
-  transition: opacity 0s 0.45s;
-  z-index: -1;
-}
-
-.back:before,
-.back:after {
-  clip-path: polygon(30.5% 40%, 31% 35%, 33% 33%, 65% 31%, 68% 37%, 68% 39%);
-}
-.front:before,
-.front:after {
-  clip-path: polygon(40.5% 49%, 41% 43%, 43% 41%, 74% 39%, 77% 45%, 77% 46.5%);
+  inset: 54% 0 auto;
+  height: 80%;
+  border-radius: 10cqw 10cqw 0 0;
+  background: #edaa65 url(/assets/desk/tab-grain.webp) center/cover;
+  box-shadow: inset 0 1cqw 1.5cqw #ffe2ad;
+  padding: 0 5%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  color: #321509;
+  font: 600 16cqw/1.25 'Desk Caveat', cursive;
+  transition: transform .4s ease;
 }
 
 /* Cut the tabs off at the edge of the book, keeping the lower page block. */
@@ -524,7 +520,8 @@ main.ai::after {
   background: linear-gradient(#b1341d, #e42e12 42%, #9b2107);
 }
 .switch .layer:not(.later) .trigger span {
-  background: url(/assets/desk/switch0.webp) 43.28% 40.67%/303.03% 400%;
+  background: url(/assets/desk/switch0-plate.webp) 43.28% 40.67%/303.03% 400%;
+  will-change: filter;
   border-radius: 52% 52% 42% 42%/75% 75% 31% 31%;
 }
 .switch:active .trigger span {
@@ -576,29 +573,32 @@ main.ai::after {
 .ai .switch:active .trigger span {
   translate: -116% 0;
 }
+.switch .layer { container-type: inline-size; }
 .year {
-  top: 72%;
-  left: 79%;
-  translate: -50% 0;
-  background: #171410;
-  border: 1px solid #ffdb94;
-  padding: 0.16em 0.42em;
-  font: bold 1.5cqw monospace;
-  color: #ffde96;
+  left: 75.2%;
+  top: 81.1%;
+  transform: translate3d(-50%, -50%, 0) rotate(3deg);
+  color: #241309;
+  font: italic 700 5.3cqw/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 .25cqw #fff6;
+}
+.later .year {
+  left: 79.6%;
+  top: 79.5%;
+  transform: translate(-50%, -50%) rotate(1deg);
+  font-style: normal;
+  color: #191719;
 }
 #contact:is(:hover:not(:where(.intro *)), .preview) .handset {
   transform: translateY(-4.2%) rotate(-2deg);
   transition: transform 0.42s cubic-bezier(0.22, 1.46, 0.4, 1);
 }
-#projects:is(:hover:not(:where(.intro *)), .preview) .disk:after {
-  opacity: 1;
-  transition-delay: 0s;
+#projects:is(:hover:not(:where(.intro *)), .preview) .back .disk {
+  transform: translateY(-33%);
 }
-#projects:is(:hover:not(:where(.intro *)), .preview) .back:before {
-  transform: translateY(-4.5%);
-}
-#projects:is(:hover:not(:where(.intro *)), .preview) .front:before {
-  transform: translateY(-3.4%);
+#projects:is(:hover:not(:where(.intro *)), .preview) .front .disk {
+  transform: translateY(-25%);
   transition-delay: 0.04s;
 }
 
@@ -677,9 +677,6 @@ main.ai::after {
     aspect-ratio: 355/302;
     left: 52%;
     top: 72%;
-  }
-  .year {
-    font-size: 3cqw;
   }
   #cv {
     touch-action: manipulation;
@@ -1079,13 +1076,13 @@ main:has(.desk:not(.loaded))::after,
 
 /* Release all five controls together in the final half second. */
 .intro #contact .handset,
-.intro #projects .disk:before,
+.intro #projects .disk,
 .intro #cv:before {
   transition-duration: .4s;
 }
 .intro #contact.preview .handset { transition-duration: .3s; }
-.intro #projects .disk:before { transition-delay: 0s; }
-.intro #projects.preview .front:before { transition-delay: .04s; }
+.intro #projects .disk { transition-delay: 0s; }
+.intro #projects.preview .front .disk { transition-delay: .04s; }
 .intro .trigger span { transition-duration: .3s; }
 .ai .intro #contact .face i { transition: transform .32s ease-in-out; }
 .ai .intro #contact.preview .face i { transform: translateX(80%); }

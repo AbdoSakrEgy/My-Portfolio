@@ -368,7 +368,7 @@ header {
   overflow: auto;
   position: relative;
 }
-.pages img {
+.pages canvas {
   display: block;
   width: 100%;
   margin-bottom: 6px;
@@ -790,7 +790,7 @@ dialog.cv {
   background: #c5c5c5;
   overscroll-behavior: contain;
 }
-.cv .pages img {
+.cv .pages canvas {
   width: var(--zoom, 100%);
   max-width: none;
   background: white;
@@ -858,9 +858,16 @@ dialog.cv {
 
 .cv .pages {
   scrollbar-width: thin;
+  scrollbar-color: #89603b #69452318;
+}
+.ai .cv .pages {
+  scrollbar-color: #56989f #42878f24;
+}
+dialog.cv .pages.preview-moving {
+  scrollbar-color: transparent transparent;
 }
 @media (max-width: 600px) {
-  .cv .pages img {
+  .cv .pages canvas {
     width: var(--zoom);
     min-width: 100%;
   }

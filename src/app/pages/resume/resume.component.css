@@ -35,11 +35,31 @@
 }
 article {
   animation: none;
-  scrollbar-width: none;
   overflow-x: hidden;
 }
-article::-webkit-scrollbar {
-  display: none;
+.spread {
+  --resume-thumb: #89603b;
+  --resume-track: #69452318;
+  --visible-thumb: transparent;
+  --visible-track: transparent;
+}
+.spread.console {
+  --resume-thumb: #56989f;
+  --resume-track: #42878f24;
+}
+.spread:not(.book-moving) {
+  --visible-thumb: var(--resume-thumb);
+  --visible-track: var(--resume-track);
+}
+.spread,
+.spread article {
+  scrollbar-width: thin;
+  scrollbar-color: var(--visible-thumb) var(--visible-track);
+}
+@media (max-width: 700px), (max-height: 490px) {
+  .spread article {
+    overflow: visible;
+  }
 }
 .sheet {
   animation: leaf 220ms ease-out;
@@ -126,7 +146,7 @@ article::-webkit-scrollbar {
   font-size: clamp(24px, 3vw, 34px);
 }
 
-.spread:not(.console) .records {
+.spread:not(.console) .records:not(.career-records) {
   margin-left: 6px;
   border-left: 1px solid #a66d39;
   padding-left: 22px;
@@ -136,7 +156,7 @@ article::-webkit-scrollbar {
   border: 0;
 }
 .spread:not(.console) .entry::before,
-.spread:not(.console) .records:not(:has(.entry))::before {
+.spread:not(.console) .records:not(.career-records, :has(.entry))::before {
   content: '';
   position: absolute;
   left: -27px;
@@ -148,9 +168,40 @@ article::-webkit-scrollbar {
   box-shadow: inset 0 0 0 2px #f7e9c9;
   border-radius: 50%;
 }
-.spread:not(.console) .records:not(:has(.entry)) {
+.spread:not(.console) .records:not(.career-records, :has(.entry)) {
   position: relative;
 }
-.spread:not(.console) .records:not(:has(.entry))::before {
+.spread:not(.console) .records:not(.career-records, :has(.entry))::before {
   left: -5px;
+}
+
+.spread:not(.console) .career-items {
+  position: relative;
+  margin-left: 6px;
+  padding-left: 23px;
+}
+.spread:not(.console) .career-items::before {
+  content: '';
+  position: absolute;
+  inset: 20px auto 13px 0;
+  border-left: 1px solid #a66d39;
+}
+
+.resume-group + .resume-group {
+  margin-top: 1.35rem;
+}
+.resume-group h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.2em;
+}
+.company-link {
+  margin-inline: 0;
+}
+.company-separator {
+  margin-inline: 0.35em;
+}
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }

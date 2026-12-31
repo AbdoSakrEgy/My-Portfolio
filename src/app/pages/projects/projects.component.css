@@ -94,6 +94,18 @@ nav span {
   outline: none;
   font-family: inherit;
 }
+.detail.no-preview {
+  grid-template-columns: minmax(0, 1fr);
+}
+.project-roles {
+  margin: 0.35rem 0 0.7rem;
+  font-size: 0.75em;
+  line-height: 1.45;
+  opacity: 0.7;
+}
+.file span:empty {
+  min-height: 99px;
+}
 :host-context(.ai) #files {
   background: linear-gradient(128deg, #0d2836, #071320);
 }

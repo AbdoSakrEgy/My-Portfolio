@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { PortfolioService } from './services/portfolio.service';
 import { ContactComponent } from './pages/contact/contact.component';
+import { CvPreviewComponent } from './pages/cv-preview.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
 import { ResumeComponent } from './pages/resume/resume.component';
 
@@ -19,7 +20,7 @@ type Section = 'projects' | 'resume' | 'contact' | 'cv';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ContactComponent, ProjectsComponent, ResumeComponent],
+  imports: [CvPreviewComponent, ContactComponent, ProjectsComponent, ResumeComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
@@ -32,8 +33,12 @@ export class AppComponent implements OnDestroy {
     // Match the proportions of the approved 1272 × 858 reference without shrinking small screens.
     this.panelScale.set(Math.max(1, Math.min(innerWidth / 1272, innerHeight / 755)));
   }
+  readonly cvUrl = 'assets/Abdulrahim cv/Abdulrahim Sakr cv.pdf';
   readonly zoom = signal(100);
-  private readonly projects = inject(PortfolioService).getProjects();
+  private readonly portfolio = inject(PortfolioService);
+  private readonly projects = this.portfolio.getProjects();
+  readonly diskProjects = this.projects.slice(0, 2);
+  readonly screenProfile = this.portfolio.screenProfile;
   readonly cards = signal(this.projects.slice(0, 1).map(project => ({ project })));
   readonly turns = signal(0);
 
@@ -55,9 +60,11 @@ export class AppComponent implements OnDestroy {
   readonly pressing = signal(false);
   readonly busy = signal(false);
   readonly section = signal<Section | null>(null);
+  readonly previewMoving = signal(false);
+  private previewOpening?: Animation;
   readonly ready = signal(false);
   readonly starting = signal(true);
-  readonly year = signal(1990);
+  readonly year = signal(2001);
   private frame = 0;
   private destroyClasp?: () => void;
   private closing = false;
@@ -82,6 +89,8 @@ export class AppComponent implements OnDestroy {
         const layers = Array.from(this.desk.nativeElement.querySelectorAll('img'));
         Promise.all(layers.map((im) => im.decode().catch(() => undefined))).then(() => {
           this.drawTube();
+          this.prepareTyping(false)(Infinity);
+          this.prepareTyping(true)(Infinity);
           this.zone.runOutsideAngular(() => this.prepareClasp());
           this.ready.set(true);
           // Let the decoded desk paint under the blackout before starting the clock.
@@ -95,6 +104,7 @@ export class AppComponent implements OnDestroy {
   private previewFrame = 0;
   private previewClasp?: (target: number) => void;
   private intro: Animation[] = [];
+  private finishTyping?: () => void;
 
   @HostListener('window:pointerdown')
   @HostListener('window:keydown')
@@ -102,6 +112,8 @@ export class AppComponent implements OnDestroy {
   skipIntro() {
     if (!this.starting()) return;
     this.endPreview();
+    this.finishTyping?.();
+    this.finishTyping = undefined;
     this.starting.set(false);
     for (const animation of this.intro) animation.cancel();
     this.intro = [];
@@ -127,8 +139,11 @@ export class AppComponent implements OnDestroy {
     const roomStart = 2500;
     const screenStart = roomStart + 800;
     const typingStart = screenStart + (this.future() ? 1300 : 900);
-    const type = this.prepareTyping();
-    const previewStart = typingStart + 2700;
+    const type = this.prepareTyping(this.future());
+    type(0);
+    this.finishTyping = () => type(Infinity);
+    const previewStart = typingStart + Math.max(2700,
+      (Array.from(this.screenProfile.name).length + Array.from(this.screenProfile.title).length) * 75);
     const duration = previewStart + 1500;
     const pulses = [250, 1200].flatMap(start => [
       {offset: start / duration, opacity: 1, easing: 'ease-in-out'},
@@ -234,47 +249,49 @@ export class AppComponent implements OnDestroy {
     ctx.drawImage(room, 479, 301, 6, 143, 478, 301, 372, 143);
   }
 
-  // The lettering is baked into each monitor. Cover it with nearby screen
-  // texture, then reveal the actual glyphs at their original pixel boundaries.
-  private prepareTyping() {
+  // Replace the baked lettering with profile text while retaining the screen texture.
+  private prepareTyping(future: boolean) {
     const desk = this.desk.nativeElement;
-    const future = this.future();
     const source = desk.querySelector<HTMLImageElement | HTMLCanvasElement>(
       future ? '.monitor .later img' : '.tube'
     )!;
     const canvas = desk.querySelector<HTMLCanvasElement>(future ? '.later .glyph-cover' : '.retro-typing')!;
     const ctx = canvas.getContext('2d');
-    if (!ctx || (source instanceof HTMLImageElement && !source.naturalWidth)) return () => {};
-    // Each row has its top, bottom and successive letter edges, including spaces.
-    const rows = future ? [
-      [184, 241, 50, 98, 134, 170, 206, 220, 245, 277, 315, 331, 393],
-      [242, 299, 50, 92, 125, 162, 190, 234],
-      [303, 340, 54, 74, 90, 96, 104, 109, 127, 137, 152, 167, 184, 189, 209, 225, 239, 254, 260, 277, 294, 310, 326],
-    ] : [
-      [178, 230, 115, 154, 183, 212, 243, 269, 301, 332, 368, 393, 430],
-      [231, 291, 115, 153, 185, 219, 253, 287],
-      [301, 336, 118, 136, 148, 158, 170, 178, 193, 205, 219, 232, 246, 255, 271, 285, 299, 313, 325, 339, 353, 367, 385],
-    ];
-    const steps: number[][] = [];
-    for (const [top, bottom, ...edges] of rows) {
-      const left = edges[0];
-      const width = edges[edges.length - 1] - left;
-      const height = bottom - top;
-      ctx.drawImage(source, left, top - 2, width, 2, left, top, width, height);
-      ctx.save();
+    if (!ctx || (source instanceof HTMLImageElement && !source.naturalWidth)) return (_elapsed: number) => {};
+
+    const rows = future
+      ? [[184, 241, 50, 393], [242, 299, 50, 234], [303, 340, 54, 326]]
+      : [[178, 230, 115, 430], [231, 291, 115, 287], [301, 336, 118, 385]];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const [top, bottom, left, right] of rows) {
+      const width = right - left;
+      ctx.drawImage(source, left, top - 2, width, 2, left, top, width, bottom - top);
       for (let y = top; y < bottom; y++) {
-        ctx.globalAlpha = (y - top) / height;
+        ctx.globalAlpha = (y - top) / (bottom - top);
         ctx.drawImage(source, left, bottom, width, 1, left, y, width, 1);
       }
-      ctx.restore();
-      edges.slice(1).forEach((right, i) => steps.push([edges[i], top, right - edges[i], height]));
+      ctx.globalAlpha = 1;
     }
-    let shown = 0;
+    const background = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const { name, title } = this.screenProfile;
+    const split = name.lastIndexOf(' ');
+    const lines = [split < 0 ? name : name.slice(0, split), split < 0 ? '' : name.slice(split + 1), title];
+    const font = future ? 'Arial, sans-serif' : '"Courier New", monospace';
+    const size = future ? 57 : 54;
+    let shown = -1;
     return (elapsed: number) => {
-      while (shown < steps.length && elapsed >= shown * 75) {
-        const [x, y, width, height] = steps[shown++];
-        ctx.clearRect(x, y, width, height);
-      }
+      let remaining = Math.min(Array.from(name + title).length, Math.max(0, Math.floor(elapsed / 75)));
+      if (remaining === shown) return;
+      shown = remaining;
+      ctx.putImageData(background, 0, 0);
+      lines.forEach((line, index) => {
+        const letters = Array.from(line);
+        ctx.font = index === 2 ? `24px ${font}` : `bold ${size}px ${font}`;
+        ctx.fillStyle = future ? '#fff2dc' : '#a1ffb2';
+        ctx.fillText(letters.slice(0, Math.max(0, remaining)).join(''),
+          rows[index][2] + 6, rows[index][1] - 8, index === 2 ? 265 : 315);
+        remaining -= letters.length;
+      });
     };
   }
 
@@ -409,7 +426,7 @@ export class AppComponent implements OnDestroy {
   private setEra(future: boolean) {
     this.future.set(future);
     try {
-      sessionStorage.setItem('desk-era', future ? '2050' : '1990');
+      sessionStorage.setItem('desk-era', future ? '2050' : '2001');
     } catch {
       // Changing eras does not depend on browser storage.
     }
@@ -420,7 +437,7 @@ export class AppComponent implements OnDestroy {
     const next = !this.future();
     if (this.reduced()) {
       this.setEra(next);
-      this.year.set(next ? 2050 : 1990);
+      this.year.set(next ? 2050 : 2001);
       return;
     }
     this.pressing.set(true);
@@ -437,7 +454,7 @@ export class AppComponent implements OnDestroy {
         this.setEra(next);
       }
       const t = Math.min(1, (elapsed - 185) / 2000);
-      this.year.set(Math.round(1990 + 60 * (next ? t : 1 - t)));
+      this.year.set(Math.round(2001 + (2050 - 2001) * (next ? t : 1 - t)));
       if (t < 1) this.frame = requestAnimationFrame(tick);
       else this.busy.set(false);
     };
@@ -487,6 +504,8 @@ export class AppComponent implements OnDestroy {
     const panel = this.panel.nativeElement;
     if (key === 'projects' || key === 'contact' || key === 'cv' || key === 'resume') {
       this.closing = false;
+      const isPreview = key === 'resume' || key === 'cv';
+      this.previewMoving.set(isPreview && !this.reduced());
       if (key === 'cv') this.zoom.set(100);
       this.skipIntro();
       this.section.set(key);
@@ -494,8 +513,8 @@ export class AppComponent implements OnDestroy {
       requestAnimationFrame(() => {
         if (this.section() !== key || this.closing) return;
         if (!panel.open) panel.showModal();
-        if (!this.reduced())
-          panel.animate(
+        if (!this.reduced()) {
+          const opening = panel.animate(
             [
               {
                 opacity: 0,
@@ -511,9 +530,21 @@ export class AppComponent implements OnDestroy {
             ],
             { duration: 520, easing: 'cubic-bezier(.18,.83,.28,1)' },
           );
+          if (isPreview) {
+            this.previewOpening = opening;
+            const content = panel.querySelector('app-resume .spread, .cv .pages');
+            const motion = [opening, ...(content?.getAnimations() ?? [])];
+            void Promise.allSettled(motion.map(animation => animation.finished)).then(() => {
+              if (this.previewOpening === opening && !this.closing) this.previewMoving.set(false);
+            });
+          }
+        } else if (isPreview) {
+          this.previewMoving.set(false);
+        }
       });
     } else if (this.section()) {
       this.closing = true;
+      if (this.section() === 'resume' || this.section() === 'cv') this.previewMoving.set(true);
       const finish = () => {
         if (!this.closing) return;
         panel.close();

@@ -1,33 +1,71 @@
 <main [class.ai]="future()" (pointermove)="follow($event)">
-  @if (starting()) { <div class="startup-shade" aria-hidden="true"></div> }
-  <h1 class="sr">Abdulrahim Sakr — Full Stack Developer</h1>
-  <div #desk class="desk" [class.intro]="starting()" [class.travel]="busy()" [class.loaded]="ready()">
+  @if (starting()) {
+    <div class="startup-shade" aria-hidden="true"></div>
+  }
+  <h1 class="sr">{{ screenProfile.name }} — {{ screenProfile.title }}</h1>
+  <div
+    #desk
+    class="desk"
+    [class.intro]="starting()"
+    [class.travel]="busy()"
+    [class.loaded]="ready()"
+  >
     <img class="empty" src="assets/desk/empty.webp" alt="" />
     @for (i of eras; track i) {
-      <img class="room" [class.later]="i" [src]="'assets/desk/room' + i + '.webp'" alt="" />
+      <img
+        class="room"
+        [class.later]="i"
+        [src]="'assets/desk/room' + i + '.webp'"
+        alt=""
+      />
     }
     @if (starting()) {
-      <canvas class="projection-backdrop" width="760" height="641" aria-hidden="true"></canvas>
+      <canvas
+        class="projection-backdrop"
+        width="760"
+        height="641"
+        aria-hidden="true"
+      ></canvas>
     }
     <div class="sky"></div>
 
     <div class="lamp piece">
       @for (i of eras; track i) {
-        <img [class.later]="i" [src]="'assets/desk/lamp' + i + '.webp'" alt="" />
+        <img
+          [class.later]="i"
+          [src]="'assets/desk/lamp' + i + '.webp'"
+          alt=""
+        />
       }
     </div>
     <div class="monitor piece">
       <span class="layer">
         <img src="assets/desk/monitor0.webp" alt="" />
-        <canvas class="tube" width="760" height="641" aria-hidden="true"></canvas>
+        <canvas
+          class="tube"
+          width="760"
+          height="641"
+          aria-hidden="true"
+        ></canvas>
+        <canvas
+          class="glyph-cover retro-typing"
+          width="760"
+          height="641"
+          aria-hidden="true"
+        ></canvas>
         @if (starting()) {
           <span class="power-led" aria-hidden="true"></span>
           <span class="crt-start" aria-hidden="true">
             <i class="portrait"></i>
-            <canvas class="glyph-cover retro-typing" width="760" height="641"></canvas>
             <i class="glass"></i>
-            <svg class="crt-line" viewBox="0 0 500 40" preserveAspectRatio="none">
-              <path d="M0 20 H155 L171 19 184 21 195 18 205 22 214 17 223 24 231 13 239 27 245 8 251 34 257 11 264 26 272 16 281 23 292 18 304 21 319 19 337 20 H500" />
+            <svg
+              class="crt-line"
+              viewBox="0 0 500 40"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0 20 H155 L171 19 184 21 195 18 205 22 214 17 223 24 231 13 239 27 245 8 251 34 257 11 264 26 272 16 281 23 292 18 304 21 319 19 337 20 H500"
+              />
             </svg>
           </span>
         }
@@ -35,7 +73,12 @@
       <span class="layer later">
         <span class="hologram" aria-hidden="true">
           <img src="assets/desk/monitor1.webp" alt="" />
-          @if (starting()) { <canvas class="glyph-cover" width="760" height="641"></canvas> }
+          <canvas
+            class="glyph-cover"
+            width="760"
+            height="641"
+            aria-hidden="true"
+          ></canvas>
         </span>
         @if (starting()) {
           <span class="projector-base" aria-hidden="true"></span>
@@ -46,16 +89,32 @@
     </div>
     <div class="keys piece">
       @for (i of eras; track i) {
-        <img [class.later]="i" [src]="'assets/desk/keys' + i + '.webp'" alt="" />
+        <img
+          [class.later]="i"
+          [src]="'assets/desk/keys' + i + '.webp'"
+          alt=""
+        />
       }
       @if (starting() && future()) {
-        <span class="sweep"><img class="wave" src="assets/desk/keys1.webp" alt="" /></span>
+        <span class="sweep"
+          ><img class="wave" src="assets/desk/keys1.webp" alt=""
+        /></span>
       }
     </div>
-    <button id="projects" class="piece" aria-label="Projects" (pointerenter)="!starting() && spinIndex()" (click)="open('projects')">
+    <button
+      id="projects"
+      class="piece"
+      aria-label="Projects"
+      (pointerenter)="!starting() && spinIndex()"
+      (click)="open('projects')"
+    >
       <span class="layer">
-        <img src="assets/desk/projects0.webp" alt="" />
-        <span class="disk back"></span><span class="disk front"></span>
+        <img src="assets/desk/projects0-plate.webp" alt="" />
+        @for (project of diskProjects; track project) {
+          <span class="slot" [class.front]="$first" [class.back]="!$first">
+            <span class="disk">{{ project.name }}</span>
+          </span>
+        }
       </span>
       <span class="layer later">
         <span class="rolodex" aria-hidden="true">
@@ -63,10 +122,20 @@
           <span class="drum">
             <span class="card-stack"></span>
             @for (card of cards(); track card) {
-              <span class="index-card" [class.turning]="!$first"
-                    [style.--delay.ms]="($count - $index - 1) * 110">
-                <img [src]="card.project.projectImage" alt="" />
-                <span class="project-name" [class.long-name]="card.project.name.length > 16">
+              <span
+                class="index-card"
+                [class.turning]="!$first"
+                [style.--delay.ms]="($count - $index - 1) * 110"
+              >
+                @if (card.project.projectImage) {
+                  <img [src]="card.project.projectImage" alt="" />
+                } @else {
+                  <img src="assets/desk/no-image-future.png" alt="" />
+                }
+                <span
+                  class="project-name"
+                  [class.long-name]="card.project.name.length > 16"
+                >
                   {{ card.project.name }}
                 </span>
               </span>
@@ -77,11 +146,21 @@
         </span>
       </span>
     </button>
-    <button id="resume" class="piece" aria-label="Resume" (click)="open('resume')">
+    <button
+      id="resume"
+      class="piece"
+      aria-label="Resume"
+      (click)="open('resume')"
+    >
       <span class="layer">
         <img src="assets/desk/resume0.webp" alt="" />
         <span class="snap-stud" aria-hidden="true"></span>
-        <canvas class="snap" width="374" height="272" aria-hidden="true"></canvas>
+        <canvas
+          class="snap"
+          width="374"
+          height="272"
+          aria-hidden="true"
+        ></canvas>
       </span>
       <span class="layer later">
         <span class="tablet" aria-hidden="true">
@@ -89,9 +168,15 @@
             <span class="lock-screen">
               Resume
               <span class="sensor">
-                @for (pass of ['print', 'scan']; track pass) {
-                  <svg viewBox="0 0 64 64" [class]="pass" fill="none" stroke="currentColor"
-                       stroke-width="3" stroke-linecap="round">
+                @for (pass of ["print", "scan"]; track pass) {
+                  <svg
+                    viewBox="0 0 64 64"
+                    [class]="pass"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  >
                     <path d="M9 18 C19 1 46 1 55 18" />
                     <path d="M5 36 C4 7 44 0 56 26" />
                     <path d="M11 44 C10 33 12 19 26 17 C43 13 54 27 49 46" />
@@ -109,7 +194,12 @@
         </span>
       </span>
     </button>
-    <button id="contact" class="piece" aria-label="Contact" (click)="open('contact')">
+    <button
+      id="contact"
+      class="piece"
+      aria-label="Contact"
+      (click)="open('contact')"
+    >
       <span class="layer">
         <img src="assets/desk/contact0.webp" alt="" />
         <span class="handset"></span>
@@ -123,21 +213,21 @@
       class="piece switch"
       [class.pressing]="pressing()"
       [disabled]="!ready() || busy()"
-      [attr.aria-label]="future() ? 'Retro mode · 1990' : 'AI mode · 2050'"
+      [attr.aria-label]="future() ? 'Old mode · 2001' : 'Dev mode · 2050'"
       (click)="toggle()"
     >
       <span class="layer">
-        <img src="assets/desk/switch0.webp" alt="" />
+        <img src="assets/desk/switch0-plate.webp" alt="" />
         <span class="trigger"><span></span></span>
+        <span class="year" aria-hidden="true">{{ year() }}</span>
       </span>
       <span class="layer later">
-        <img src="assets/desk/switch1.webp" alt="" />
+        <img src="assets/desk/switch1-plate.webp" alt="" />
         <span class="trigger"><span></span></span>
+        <span class="year" aria-hidden="true">{{ year() }}</span>
       </span>
-      @if (busy()) {
-        <span class="year">{{ year() }}</span>
-      }</button
-    ><span class="sr" aria-live="polite">{{ busy() ? '' : year() }}</span>
+    </button
+    ><span class="sr" aria-live="polite">{{ busy() ? "" : year() }}</span>
   </div>
   <dialog
     #panel
@@ -160,34 +250,47 @@
         </svg>
       </button>
       @switch (section()) {
-        @case ('resume') {
-          <app-resume [future]="future()" />
+        @case ("resume") {
+          <app-resume [future]="future()" [motionPending]="previewMoving()" />
         }
-        @case ('projects') {
+        @case ("projects") {
           <app-projects [future]="future()" />
         }
-        @case ('contact') {
+        @case ("contact") {
           <app-contact [future]="future()" />
         }
-        @case ('cv') {
+        @case ("cv") {
           <div class="clip"></div>
-          <div class="pages" [style.--zoom]="zoom() + '%'" tabindex="0" aria-label="CV preview">
-            @for (i of [1, 2]; track i) {
-              <img [src]="'assets/desk/cv' + i + '.webp'" [alt]="'CV page ' + i" />
-            }
+          <div
+            class="pages"
+            [class.preview-moving]="previewMoving()"
+            [style.--zoom]="zoom() + '%'"
+            tabindex="0"
+            aria-label="CV preview"
+          >
+            <app-cv-preview [src]="cvUrl" />
           </div>
           <div class="scanner"></div>
           <footer>
             <div class="zoom">
-              <button aria-label="Zoom out" [disabled]="zoom() <= 100" (click)="zoom.set(zoom() - 25)">
+              <button
+                aria-label="Zoom out"
+                [disabled]="zoom() <= 100"
+                (click)="zoom.set(zoom() - 25)"
+              >
                 −</button
-              ><button aria-label="Fit page width" (click)="zoom.set(100)">{{ zoom() }}%</button
-              ><button aria-label="Zoom in" [disabled]="zoom() >= 300" (click)="zoom.set(zoom() + 25)">
+              ><button aria-label="Fit page width" (click)="zoom.set(100)">
+                {{ zoom() }}%</button
+              ><button
+                aria-label="Zoom in"
+                [disabled]="zoom() >= 300"
+                (click)="zoom.set(zoom() + 25)"
+              >
                 +
               </button>
             </div>
             <a
-              href="https://drive.google.com/file/d/1K-E076hzZ7Sz_RVDBWqlLTcN3lOjv_iA/view"
+              [href]="cvUrl"
               target="_blank"
               rel="noopener"
               >View online ↗</a
@@ -195,7 +298,7 @@
             <a
               class="stamp"
               download="Abdulrahim Sakr CV.pdf"
-              href="assets/Abdulrahim CV/Abdulrahim Sakr cv.pdf"
+              [href]="cvUrl"
             >
               @if (future()) {
                 <svg
