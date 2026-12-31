@@ -317,8 +317,20 @@ export class PortfolioService {
   getSkills(): SkillGroup[] {
     return [
       {
+        name: 'Programming Basics',
+        skills: [
+          { name: 'Concept of Programming' },
+          { name: 'OOP' },
+          { name: 'Data Structure' },
+          { name: 'Algorithm' },
+          { name: 'Problem Solving' },
+          { name: 'Design Pattern' },
+        ],
+      },
+      {
         name: 'Backend',
         skills: [
+          { name: 'TypeScript' },
           { name: 'NodeJS', icon: 'simpleNodedotjs' },
           { name: 'ExpressJS', icon: 'simpleExpress' },
           { name: 'NestJS', icon: 'simpleNestjs' },
@@ -341,6 +353,9 @@ export class PortfolioService {
       {
         name: 'Frontend',
         skills: [
+          { name: 'HTML' },
+          { name: 'CSS' },
+          { name: 'JavaScript' },
           { name: 'ReactJS', icon: 'ionLogoReact' },
           { name: 'Redux Toolkit', icon: 'simpleRedux' },
           { name: 'NextJS', icon: 'simpleNextdotjs' },
@@ -391,6 +406,7 @@ export class PortfolioService {
           { name: 'OpenSEO' },
           { name: 'Figma', icon: 'simpleFigma' },
           { name: 'Adobe XD', icon: 'hugeAdobeXd' },
+          { name: 'Notion' },
           { name: 'Jira' },
           { name: 'ClickUp' },
           { name: 'Slack' },
