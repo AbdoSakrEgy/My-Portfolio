@@ -420,6 +420,7 @@ export class PortfolioService {
           { name: 'Collaboration' },
           { name: 'Communication' },
           { name: 'Software Documentation', icon: 'simpleMdbook' },
+          { name: 'Business Analysis' },
         ],
       },
     ];
