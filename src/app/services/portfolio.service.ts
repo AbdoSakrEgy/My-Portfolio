@@ -80,7 +80,7 @@ export class PortfolioService {
       },
       {
         date: 'Nov 2026 – Present',
-        title: 'Content Creator / Part time',
+        title: 'Technical Content Creator / Part time',
         companies: [
           { name: 'YouTube', url: 'https://www.youtube.com/@devmode.tech.01' },
           { name: 'TikTok', url: 'https://www.tiktok.com/@devmode.tech.01' },
